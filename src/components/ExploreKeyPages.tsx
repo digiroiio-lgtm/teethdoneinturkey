@@ -3,7 +3,7 @@ import Link from "next/link";
 const primaryPages = [
   { href: "/prices/turkey-teeth-cost", label: "Turkey Teeth Prices", description: "Compare treatment costs and what quotations include." },
   { href: "/treatments/veneers-turkey", label: "Veneers in Turkey", description: "Explore veneer options, materials and preparation." },
-  { href: "/treatments/dental-implants-turkey", label: "Dental Implants", description: "Understand implant treatment and planning." },
+  { href: "/guides/dental-implants-turkey", label: "Dental Implants", description: "Understand implant treatment and planning." },
   { href: "/reviews", label: "Patient Reviews", description: "Read patient experiences and evaluation guidance." },
   { href: "/about-us", label: "About Us", description: "Learn about our independent guidance and coordination role." },
   { href: "/contact", label: "Contact", description: "Get in touch with the patient coordination team." },

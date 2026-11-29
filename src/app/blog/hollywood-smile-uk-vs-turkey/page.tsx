@@ -174,7 +174,7 @@ export default function HollywoodSmileUKvsTurkeyPage() {
               {[
                 { href: "/treatments/veneers-turkey", label: "Veneers Turkey", sub: "Treatment guide & pricing" },
                 { href: "/treatments/full-smile-makeover-turkey", label: "Full Smile Makeover", sub: "Veneers + more" },
-                { href: "/treatments/dental-implants-turkey", label: "Dental Implants Turkey", sub: "Full treatment guide" },
+                { href: "/guides/dental-implants-turkey", label: "Dental Implants Turkey", sub: "Full treatment guide" },
                 { href: "/prices/veneers-turkey-cost", label: "Veneers Cost Guide", sub: "Prices & comparisons" },
                 { href: "/prices/turkey-teeth-cost", label: "Turkey Teeth Cost", sub: "All treatment prices" },
                 { href: "/monthly-payment", label: "Paying Monthly", sub: "What to know before you borrow" },

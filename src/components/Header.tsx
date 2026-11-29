@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 
 const treatments = [
   { href: '/treatments/veneers-turkey', label: 'Veneers Turkey' },
-  { href: '/treatments/dental-implants-turkey', label: 'Dental Implants' },
+  { href: '/guides/dental-implants-turkey', label: 'Dental Implants' },
   { href: '/treatments/all-on-4-turkey', label: 'All-on-4' },
   { href: '/treatments/all-on-6-turkey', label: 'All-on-6' },
   { href: '/treatments/full-smile-makeover-turkey', label: 'Smile Makeover' },

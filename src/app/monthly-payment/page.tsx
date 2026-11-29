@@ -216,7 +216,7 @@ export default function MonthlyPaymentPage() {
             <p className="text-gray-600 leading-relaxed mb-4">
               Turkish dental treatment is often <strong>70–90% cheaper</strong> than equivalent UK private prices, which is why some patients find it easier to pay in full or to borrow a smaller amount. A full smile makeover that would cost £16,000–£20,000 in the UK is priced from £3,800 in Turkey. Prices and what is included vary by clinic and treatment plan.
             </p>
-            <Link href="/teeth-done-in-turkey-guide" className="text-[#1e40af] text-sm font-semibold hover:underline">→ Read our complete Turkey dental guide</Link>
+            <Link href="/guides/teeth-in-turkey" className="text-[#1e40af] text-sm font-semibold hover:underline">→ Read our complete Turkey dental guide</Link>
           </div>
 
           <div>
@@ -427,7 +427,7 @@ export default function MonthlyPaymentPage() {
                 { href: "/blog/implants-cost-uk-vs-turkey", label: "Implants Turkey Cost", sub: "From £250 all-in" },
                 { href: "/prices/turkey-teeth-cost", label: "All Turkey Teeth Prices", sub: "Complete price guide" },
                 { href: "/treatments/veneers-turkey", label: "Veneers Treatment Guide", sub: "What to expect" },
-                { href: "/treatments/dental-implants-turkey", label: "Implants Treatment Guide", sub: "Full implant process" },
+                { href: "/guides/dental-implants-turkey", label: "Implants Treatment Guide", sub: "Full implant process" },
                 { href: "/guides/teeth-in-turkey", label: "Complete UK Patient Guide", sub: "Treatments, costs, safety & travel" },
                 { href: "/finance-options-uk", label: "Dental Finance Options", sub: "Payment plan vs loan vs NHS" },
                 { href: "/guides/cant-afford-dental-treatment-uk", label: "Can't Afford Treatment?", sub: "NHS, finance and lower-cost options" },

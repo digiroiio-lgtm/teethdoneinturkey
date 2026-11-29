@@ -64,7 +64,6 @@ const OVERRIDES: Record<string, Rule> = {
   '/price-calculator': { priority: 0.85, changeFrequency: 'weekly' },
 
   // Standalone guides
-  '/teeth-done-in-turkey-guide': { priority: 0.8, changeFrequency: 'monthly' },
   '/teeth-done-in-turkey-problems': { priority: 0.75, changeFrequency: 'monthly' },
   '/why-choose-turkey-for-dental-work': { priority: 0.7, changeFrequency: 'monthly' },
 

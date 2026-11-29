@@ -60,7 +60,7 @@ const treatments = [
     description: "Implant treatment replaces a missing tooth using several components and appointments, so ask exactly what the starting price covers. Your plan should distinguish the implant fixture, connecting abutment and final crown, and identify the brand and model. Confirm whether extractions, imaging, temporary teeth or additional procedures are included. The dentist must assess suitability and healing requirements before confirming the schedule. Compare a complete written plan with an equivalent UK quotation.",
     price: "From £250",
     ukPrice: "£2,500",
-    href: "/treatments/dental-implants-turkey",
+    href: "/guides/dental-implants-turkey",
     icon: "🦷",
   },
   {
@@ -320,7 +320,7 @@ export default function HomePage() {
         <p>
           Many patients need a mix, such as implants at the back and veneers at the front, which is why a full examination and X-rays matter before any price is agreed. Our{" "}
           <Link href="/treatments/veneers-turkey" className={linkClass}>veneers page</Link>,{" "}
-          <Link href="/treatments/dental-implants-turkey" className={linkClass}>dental implants page</Link>{" "}
+          <Link href="/guides/dental-implants-turkey" className={linkClass}>dental implants page</Link>{" "}
           and{" "}
           <Link href="/guides/turkey-teeth-veneers-or-crowns" className={linkClass}>veneers or crowns guide</Link>{" "}
           explain how each option works and when a dentist is likely to recommend it.

@@ -8,6 +8,7 @@ import RelatedLinksGrid from "@/components/RelatedLinksGrid";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
+import QuickLeadForm from "@/components/QuickLeadForm";
 import { REVIEWER_PERSON } from "@/lib/reviewer";
 
 export const revalidate = 86400;
@@ -247,6 +248,10 @@ export default function DentalImplantsGuidePage() {
           <p className="text-gray-700 leading-relaxed mb-4">
             Full-mouth treatments are priced per arch rather than per implant: All-on-4 from £4,500 and All-on-6 from £5,600, both all-inclusive of hotel and transfers on this site&apos;s treatment pages. For a complete breakdown of what drives the final price — including diagnostics, bone grafting, temporary vs permanent restorations, and finance options — see the full <Link href="/prices/turkey-teeth-cost" className="text-[#1e40af] font-semibold hover:underline">Turkey Teeth Cost Guide</Link>.
           </p>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            <strong>Can you pay monthly?</strong> Some patients spread the cost with credit arranged in the UK. Borrowing is optional, approval is the lender&apos;s decision and is never guaranteed, and the monthly payment depends on the offer you receive, so we do not publish monthly figures. See{" "}
+            <Link href="/monthly-payment" className="text-[#1e40af] font-semibold hover:underline">paying monthly: what to know</Link>.
+          </p>
 
           <h2 id="uk-vs-turkey" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">Turkey vs UK Considerations</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
@@ -312,6 +317,15 @@ export default function DentalImplantsGuidePage() {
             { title: "Dental Implant Recovery Time", desc: "A full recovery timeline from surgery to final crown.", href: "/blog/dental-implant-recovery-time" },
             { title: "Signs of Dental Implant Failure", desc: "Symptoms, causes and what to do if something feels wrong.", href: "/blog/signs-of-dental-implant-failure" },
           ]}
+        />
+      </div>
+
+      <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <QuickLeadForm
+          successPath="/guides/dental-implants-turkey"
+          heading="Get your free implant quote"
+          subheading="Leave your name and number and a UK patient coordinator will call or WhatsApp you to talk through your implant options and a written quote."
+          note="Free and no obligation. Your details are used only to answer your request."
         />
       </div>
 
