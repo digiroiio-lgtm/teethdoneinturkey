@@ -439,7 +439,6 @@ export default function FullMouthImplantsUKvsTurkeyPage() {
             { title: "Dental Implants in Turkey: Complete Guide", desc: "Brands, procedure, timelines and single-implant costs.", href: "/guides/dental-implants-turkey" },
             { title: "All-on-4 Turkey", desc: "Full-arch restoration on 4 implants, from £4,500 per arch.", href: "/treatments/all-on-4-turkey" },
             { title: "All-on-6 Turkey", desc: "Full-arch restoration on 6 implants, from £5,600 per arch.", href: "/treatments/all-on-6-turkey" },
-            { title: "All-on-6 Package Breakdown", desc: "What the £5,600 all-inclusive package actually covers.", href: "/prices/all-on-6-dental-implants-turkey-package" },
             { title: "Dental Implants Turkey Cost", desc: "Single-implant prices by brand, and add-on costs.", href: "/blog/implants-cost-uk-vs-turkey" },
             { title: "Paying Monthly: What to Know", desc: "UK and Turkey prices side by side, and what decides a monthly payment.", href: "/monthly-payment" },
             { title: "Dental Finance UK", desc: "Payment plans, dental loans and what to check before you borrow.", href: "/finance-options-uk" },

@@ -162,7 +162,7 @@ export default function VeneersLastBlogPage() {
               <span className="font-semibold text-gray-900 text-sm">Full Smile Makeover</span>
               <span className="text-xs text-gray-500 mt-0.5">Veneers + more</span>
             </Link>
-            <Link href="/treatments/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+            <Link href="/guides/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
               <span className="font-semibold text-gray-900 text-sm">Dental Implants Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Full treatment guide</span>
             </Link>

@@ -104,7 +104,7 @@ export default function UKvsTurkeyDentistPage() {
             <p className="text-gray-600 text-sm mb-4">Get a free personalised treatment plan comparing your options — no obligation to proceed.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/book-consultation" className="inline-block bg-[#1e40af] text-white px-5 py-2.5 rounded-xl font-bold hover:bg-blue-700 transition-colors text-sm">Book Free Consultation</Link>
-              <Link href="/teeth-done-in-turkey-guide" className="inline-block border border-[#1e40af] text-[#1e40af] px-5 py-2.5 rounded-xl font-bold hover:bg-blue-50 transition-colors text-sm">Read Full Guide</Link>
+              <Link href="/guides/teeth-in-turkey" className="inline-block border border-[#1e40af] text-[#1e40af] px-5 py-2.5 rounded-xl font-bold hover:bg-blue-50 transition-colors text-sm">Read Full Guide</Link>
             </div>
           </div>
           <div className="mt-12 pt-8 border-t border-gray-200">
@@ -114,7 +114,7 @@ export default function UKvsTurkeyDentistPage() {
               <span className="font-semibold text-gray-900 text-sm">Veneers Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Treatment guide & pricing</span>
             </Link>
-            <Link href="/treatments/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+            <Link href="/guides/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
               <span className="font-semibold text-gray-900 text-sm">Dental Implants Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Full treatment guide</span>
             </Link>

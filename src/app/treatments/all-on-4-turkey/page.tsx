@@ -65,7 +65,7 @@ export default function AllOn4Page() {
           <p className="mb-6 text-sm text-blue-300/70">✓ Prices last verified: June 2026</p>
           <div className="flex flex-wrap gap-4">
             <Link href="/book-consultation" className="bg-white text-[#1e40af] px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">Book Free Consultation</Link>
-            <Link href="/prices/all-on-6-dental-implants-turkey-package" className="border-2 border-white text-white px-6 py-3 rounded-xl font-bold hover:bg-white/10 transition-colors">See Package Prices</Link>
+            <Link href="/prices/turkey-teeth-cost" className="border-2 border-white text-white px-6 py-3 rounded-xl font-bold hover:bg-white/10 transition-colors">See All Prices</Link>
           </div>
         </div>
       </div>
@@ -154,7 +154,6 @@ export default function AllOn4Page() {
               {[
                 { title: "📘 Dental Implants Guide", href: "/guides/dental-implants-turkey", desc: "Full-mouth options, brands, timelines and risks explained." },
                 { title: "All-on-6 Implants", href: "/treatments/all-on-6-turkey", desc: "Six implants for superior stability and load distribution." },
-                { title: "Implant Package Prices", href: "/prices/all-on-6-dental-implants-turkey-package", desc: "All-inclusive packages with hotel, transfers & temps." },
                 { title: "Full Implant Cost Guide", href: "/blog/implants-cost-uk-vs-turkey", desc: "Detailed UK vs Turkey price comparison for all implant types." },
                 { title: "Full Mouth Implant Cost", href: "/blog/full-mouth-implants-uk-vs-turkey", desc: "What All-on-4 costs across both arches, and what the package covers." },
               ].map(item => (

@@ -71,7 +71,7 @@ export default function WhyCheaperPage() {
             <ul className="space-y-1 text-sm">
               <li><Link href="/prices/veneers-turkey-cost" className="text-[#1e40af] hover:underline">→ Veneers Turkey cost guide</Link></li>
               <li><Link href="/blog/implants-cost-uk-vs-turkey" className="text-[#1e40af] hover:underline">→ Dental implants Turkey cost guide</Link></li>
-              <li><Link href="/teeth-done-in-turkey-guide" className="text-[#1e40af] hover:underline">→ Complete guide: teeth done in Turkey</Link></li>
+              <li><Link href="/guides/teeth-in-turkey" className="text-[#1e40af] hover:underline">→ Complete guide: teeth done in Turkey</Link></li>
               <li><Link href="/why-choose-turkey-for-dental-work" className="text-[#1e40af] hover:underline">→ Beyond price: why patients choose Turkey for dental work</Link></li>
             </ul>
           </div>
@@ -88,7 +88,7 @@ export default function WhyCheaperPage() {
               <span className="font-semibold text-gray-900 text-sm">Veneers Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Treatment guide & pricing</span>
             </Link>
-            <Link href="/treatments/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+            <Link href="/guides/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
               <span className="font-semibold text-gray-900 text-sm">Dental Implants Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Full treatment guide</span>
             </Link>

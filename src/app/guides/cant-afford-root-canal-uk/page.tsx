@@ -302,7 +302,7 @@ export default function CantAffordRootCanalPage() {
           <ul className="list-disc pl-6 space-y-2 text-gray-700 mb-4">
             <li>
               <strong>Dental implant</strong> — a titanium post inserted into the jaw bone, topped with a crown. The most durable solution; preserves bone. Costs £250–£600 in Turkey, £2,000–£3,000 in the UK privately. Read the{" "}
-              <Link href="/treatments/dental-implants-turkey" className="text-[#1e40af] font-semibold hover:underline">
+              <Link href="/guides/dental-implants-turkey" className="text-[#1e40af] font-semibold hover:underline">
                 dental implants guide
               </Link>{" "}
               for details.
@@ -362,7 +362,7 @@ export default function CantAffordRootCanalPage() {
             {
               title: "Dental Implants Turkey",
               desc: "Straumann and Nobel implants from £250 — the full UK patient guide.",
-              href: "/treatments/dental-implants-turkey",
+              href: "/guides/dental-implants-turkey",
             },
             {
               title: "Dental Implants Turkey Cost",

@@ -120,10 +120,6 @@ export default function SameDayImplantsPage() {
           <div className="mt-12 pt-8 border-t border-gray-200">
             <h3 className="text-lg font-bold text-gray-900 mb-4">Explore Further</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <Link href="/treatments/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
-              <span className="font-semibold text-gray-900 text-sm">Dental Implants Turkey</span>
-              <span className="text-xs text-gray-500 mt-0.5">Full treatment guide</span>
-            </Link>
             <Link href="/treatments/all-on-4-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
               <span className="font-semibold text-gray-900 text-sm">All-on-4 Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Full arch restoration</span>
