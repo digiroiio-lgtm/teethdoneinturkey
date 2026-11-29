@@ -70,7 +70,6 @@ export const CLUSTERS: ClusterDefinition[] = [
       '/blog/turkey-teeth-explained',
       '/blog/why-are-dental-treatments-cheaper-in-turkey',
       '/blog/uk-dentist-vs-turkey-dentist',
-      '/teeth-done-in-turkey-guide',
     ],
     commercial: ['/book-consultation', '/free-treatment-plan', '/price-calculator'],
   },
@@ -80,7 +79,6 @@ export const CLUSTERS: ClusterDefinition[] = [
     hub: '/prices/turkey-teeth-cost',
     spokes: [
       '/prices/veneers-turkey-cost',
-      '/prices/all-on-6-dental-implants-turkey-package',
       '/prices/veneers-antalya-cost',
     ],
     support: [
@@ -105,10 +103,8 @@ export const CLUSTERS: ClusterDefinition[] = [
     name: 'Dental Implants Turkey',
     hub: '/guides/dental-implants-turkey',
     spokes: [
-      '/treatments/dental-implants-turkey',
       '/treatments/all-on-4-turkey',
       '/treatments/all-on-6-turkey',
-      '/prices/all-on-6-dental-implants-turkey-package',
     ],
     support: [
       '/blog/implants-cost-uk-vs-turkey',
@@ -354,10 +350,6 @@ const PAGE_META: Record<string, { title: string; desc: string }> = {
     title: 'Dental Veneers Turkey',
     desc: 'E-max and zirconia veneers. Full guide with current pricing.',
   },
-  '/treatments/dental-implants-turkey': {
-    title: 'Dental Implants Turkey',
-    desc: 'Premium implant brands. Full guide with current pricing.',
-  },
   '/treatments/all-on-4-turkey': {
     title: 'All-on-4 Dental Implants Turkey',
     desc: 'Full arch replacement on 4 implants. Completed in one trip.',
@@ -397,10 +389,6 @@ const PAGE_META: Record<string, { title: string; desc: string }> = {
   '/prices/veneers-turkey-cost': {
     title: 'Veneers Turkey Cost 2026',
     desc: 'E-max vs zirconia prices, per-tooth and full-set comparisons.',
-  },
-  '/prices/all-on-6-dental-implants-turkey-package': {
-    title: 'All-on-6 Turkey Package',
-    desc: 'Full arch restoration with implants, hotel and transfers.',
   },
   '/prices/veneers-antalya-cost': {
     title: 'Veneers Antalya Cost',
@@ -474,7 +462,7 @@ export const MONEY_PAGES = [
   '/monthly-payment',
   '/blog/implants-cost-uk-vs-turkey',
   '/prices/veneers-turkey-cost',
-  '/treatments/dental-implants-turkey',
+  '/guides/dental-implants-turkey',
   '/treatments/veneers-turkey',
   '/treatments/all-on-4-turkey',
   '/treatments/all-on-6-turkey',

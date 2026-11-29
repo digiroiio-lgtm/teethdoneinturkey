@@ -203,7 +203,7 @@ export default function ImplantsCostUKvsTurkeyPage() {
             <p className="text-gray-600 text-sm mb-4">Send us your X-rays or photos. We&apos;ll prepare a detailed treatment plan and all-inclusive cost estimate within 24 hours — free and no obligation.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/book-consultation" className="inline-block bg-[#1e40af] text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors">Get Free Implant Quote</Link>
-              <Link href="/treatments/dental-implants-turkey" className="inline-block border border-[#1e40af] text-[#1e40af] px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">Implants Treatment Guide</Link>
+              <Link href="/guides/dental-implants-turkey" className="inline-block border border-[#1e40af] text-[#1e40af] px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">Implants Treatment Guide</Link>
             </div>
           </div>
 
@@ -213,7 +213,6 @@ export default function ImplantsCostUKvsTurkeyPage() {
               {[
                 { href: "/guides/dental-implants-turkey", label: "📘 Dental Implants Guide", sub: "Brands, process & timelines" },
                 { href: "/prices/turkey-teeth-cost", label: "📘 Turkey Teeth Cost Guide", sub: "Full 2026 price guide" },
-                { href: "/treatments/dental-implants-turkey", label: "Dental Implants Turkey", sub: "Full treatment guide" },
                 { href: "/treatments/all-on-4-turkey", label: "All-on-4 Turkey", sub: "Full arch restoration" },
                 { href: "/treatments/all-on-6-turkey", label: "All-on-6 Turkey", sub: "6-implant full arch" },
                 { href: "/prices/turkey-teeth-cost", label: "Turkey Teeth Cost", sub: "All treatment prices" },

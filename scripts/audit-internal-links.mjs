@@ -56,7 +56,7 @@ const MONEY_PAGES = [
   '/monthly-payment',
   '/blog/implants-cost-uk-vs-turkey',
   '/prices/veneers-turkey-cost',
-  '/treatments/dental-implants-turkey',
+  '/guides/dental-implants-turkey',
   '/treatments/veneers-turkey',
   '/treatments/all-on-4-turkey',
   '/treatments/all-on-6-turkey',

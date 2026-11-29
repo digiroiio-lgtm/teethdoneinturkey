@@ -29,7 +29,7 @@ export default function Footer() {
             <h3 className="text-white font-semibold mb-3 tracking-wide">Treatments</h3>
             <ul className="space-y-2 text-sm">
               <li><Link href="/treatments/veneers-turkey" className="hover:text-white hover:pl-1 transition-all">Veneers Turkey</Link></li>
-              <li><Link href="/treatments/dental-implants-turkey" className="hover:text-white hover:pl-1 transition-all">Dental Implants</Link></li>
+              <li><Link href="/guides/dental-implants-turkey" className="hover:text-white hover:pl-1 transition-all">Dental Implants</Link></li>
               <li><Link href="/treatments/all-on-4-turkey" className="hover:text-white hover:pl-1 transition-all">All-on-4</Link></li>
               <li><Link href="/treatments/all-on-6-turkey" className="hover:text-white hover:pl-1 transition-all">All-on-6</Link></li>
               <li><Link href="/treatments/full-smile-makeover-turkey" className="hover:text-white hover:pl-1 transition-all">Smile Makeover</Link></li>
@@ -42,7 +42,6 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link href="/guides" className="hover:text-white hover:pl-1 transition-all">Guides Hub</Link></li>
               <li><Link href="/guides/teeth-in-turkey" className="hover:text-white hover:pl-1 transition-all">Teeth in Turkey Guide</Link></li>
-              <li><Link href="/guides/dental-implants-turkey" className="hover:text-white hover:pl-1 transition-all">Dental Implants Guide</Link></li>
               <li><Link href="/prices/turkey-teeth-cost" className="hover:text-white hover:pl-1 transition-all">Turkey Teeth Cost Guide</Link></li>
             </ul>
           </div>
@@ -51,7 +50,6 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-3 tracking-wide">Prices & Info</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/teeth-done-in-turkey-guide" className="hover:text-white hover:pl-1 transition-all">Complete UK Patient Guide</Link></li>
               <li><Link href="/prices/turkey-teeth-cost" className="hover:text-white hover:pl-1 transition-all">Turkey Dental Costs</Link></li>
               <li><Link href="/prices/veneers-turkey-cost" className="hover:text-white hover:pl-1 transition-all">Veneers Cost</Link></li>
               <li><Link href="/blog/implants-cost-uk-vs-turkey" className="hover:text-white hover:pl-1 transition-all">Implants Cost</Link></li>
