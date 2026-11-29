@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CTASection from "@/components/CTASection";
+import PageJsonLd from "@/components/PageJsonLd";
 
 export const revalidate = 86400;
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function TurkeyTeethProblemsPage() {
   return (
     <>
+      <PageJsonLd path="/teeth-done-in-turkey-problems" name={"Teeth Done in Turkey Problems"} type="WebPage" />
       <div className="hero-gradient text-white py-16 px-4 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">Teeth Done in Turkey: Problems & How to Avoid Them</h1>

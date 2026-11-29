@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CTASection from "@/components/CTASection";
+import PageJsonLd from "@/components/PageJsonLd";
 
 export const revalidate = 86400;
 
@@ -22,6 +23,7 @@ const cases = [
 export default function TurkeyTeethBeforeAfterPage() {
   return (
     <>
+      <PageJsonLd path="/turkey-teeth-before-after" name={"Turkey Teeth Before & After"} type="WebPage" />
       <div className="hero-gradient text-white py-16 px-4 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">Turkey Teeth Before &amp; After</h1>

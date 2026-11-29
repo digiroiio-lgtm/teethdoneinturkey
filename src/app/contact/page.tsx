@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "./ContactForm";
+import PageJsonLd from "@/components/PageJsonLd";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -17,6 +18,7 @@ const faqs = [
 export default function ContactPage() {
   return (
     <>
+      <PageJsonLd path="/contact" name={"Contact"} type="ContactPage" />
       <div className="hero-gradient text-white py-16 px-4 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">Contact Us</h1>

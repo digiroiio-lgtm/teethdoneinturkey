@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CTASection from "@/components/CTASection";
 import PriceCalculator from "./PriceCalculator";
+import PageJsonLd from "@/components/PageJsonLd";
 
 export const revalidate = 86400;
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function PriceCalculatorPage() {
   return (
     <>
+      <PageJsonLd path="/price-calculator" name={"Price Calculator"} type="WebPage" />
       <div className="hero-gradient text-white py-16 px-4 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">Dental Turkey Price Calculator</h1>

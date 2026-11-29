@@ -7,6 +7,7 @@ import FinanceDisclosure from "@/components/FinanceDisclosure";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import QuickLeadForm from "@/components/QuickLeadForm";
 import RelatedLinksGrid from "@/components/RelatedLinksGrid";
+import PageJsonLd from "@/components/PageJsonLd";
 
 export const revalidate = 86400;
 
@@ -99,6 +100,7 @@ const faqJsonLd = {
 export default function FinanceOptionsUKPage() {
   return (
     <>
+      <PageJsonLd path="/finance-options-uk" name={"Turkey Teeth Finance"} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}

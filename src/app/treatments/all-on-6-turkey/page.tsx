@@ -10,7 +10,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   alternates: { canonical: "/treatments/all-on-6-turkey" },
   title: { absolute: "All-on-6 Implants Turkey: From £5,600 All-Inclusive" },
-  description: "All-on-6 dental implants in Turkey from £5,600 all-inclusive (hotel + transfers). Superior stability vs All-on-4. Written clinic guarantee. UK private price £18,000+.",
+  description: "All-on-6 dental implants in Turkey from £5,600 all-inclusive with hotel and transfers. More stability than All-on-4, versus £18,000+ privately in the UK.",
 };
 
 const faqs = [

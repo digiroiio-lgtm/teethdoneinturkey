@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageJsonLd from "@/components/PageJsonLd";
 
 export const revalidate = 86400;
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function EditorialPolicyPage() {
   return (
     <>
+      <PageJsonLd path="/editorial-policy" name={"Editorial & Medical Review Policy"} type="WebPage" />
       <div className="hero-gradient text-white py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">
