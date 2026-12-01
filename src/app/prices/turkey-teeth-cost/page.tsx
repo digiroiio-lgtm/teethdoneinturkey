@@ -9,6 +9,8 @@ import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import QuickLeadForm from "@/components/QuickLeadForm";
+import TrackedLink from "@/components/TrackedLink";
+import WhatsAppLink from "@/components/WhatsAppLink";
 
 export const revalidate = 86400;
 
@@ -124,6 +126,17 @@ const costRows = [
   { treatment: "Teeth Whitening (with cleaning)", turkey: "From £250", uk: "£400–£700", saving: "~50%" },
 ];
 
+// Short table near the top: picked from costRows by name so the figures can
+// never drift from the full table further down the page.
+const SHORT_TABLE_TREATMENTS = [
+  "Zirconia Crown (per tooth)",
+  "Porcelain (E-max) Veneer (per tooth)",
+  "Dental Implant (Osstem, + crown)",
+  "All-on-4 (per arch, all-inclusive)",
+  "Hollywood Smile — 20 crowns (package)",
+];
+const shortRows = costRows.filter((r) => SHORT_TABLE_TREATMENTS.includes(r.treatment));
+
 export default function TurkeyTeethCostPricePage() {
   return (
     <>
@@ -140,6 +153,13 @@ export default function TurkeyTeethCostPricePage() {
             What determines price, a full UK-vs-Turkey comparison, package pricing, and how to get an accurate personalised quote.
           </p>
           <p className="mt-3 text-sm text-blue-300/70">✓ Prices last verified: June 2026</p>
+          <TrackedLink
+            href="#get-quote"
+            ctaLabel="cost_page_quote_hero"
+            className="inline-block mt-5 bg-white text-[#1e40af] px-8 py-3.5 rounded-xl font-bold text-lg hover:bg-blue-50 transition-colors shadow-lg"
+          >
+            Get a free quote
+          </TrackedLink>
         </div>
       </div>
 
@@ -152,6 +172,43 @@ export default function TurkeyTeethCostPricePage() {
             Published starting prices are £130 per zirconia crown, £190 per E-max porcelain veneer and £250 for an Osstem implant with crown. A 20-crown zirconia package starts at £2,800 including hotel and transfers. These are indicative starting prices. Your total depends on the number of teeth, the materials and any additional treatment. Flights are separate. For two worked examples, see{" "}
             <a href="#total-cost" className="text-[#1e40af] font-semibold hover:underline">what a UK patient actually pays in total</a>.
           </p>
+
+          <div className="overflow-x-auto rounded-2xl ring-1 ring-gray-200 mb-3">
+            <table className="w-full bg-white text-sm">
+              <caption className="sr-only">Indicative Turkey and UK prices for common treatments</caption>
+              <thead>
+                <tr className="bg-gradient-to-r from-[#1e3a8a] to-[#1e40af] text-white">
+                  <th scope="col" className="px-3 sm:px-4 py-3 text-left font-semibold">Treatment</th>
+                  <th scope="col" className="px-3 sm:px-4 py-3 text-right font-semibold">Turkey</th>
+                  <th scope="col" className="px-3 sm:px-4 py-3 text-right font-semibold">UK</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shortRows.map((r, i) => (
+                  <tr key={r.treatment} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
+                    <td className="px-3 sm:px-4 py-3 font-medium text-gray-800">{r.treatment}</td>
+                    <td className="px-3 sm:px-4 py-3 text-right text-[#1e40af] font-bold whitespace-nowrap">{r.turkey}</td>
+                    <td className="px-3 sm:px-4 py-3 text-right text-gray-600">{r.uk}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-500 mb-4">
+            Indicative prices, flights not included. <a href="#full-mouth-packages" className="text-[#1e40af] hover:underline">See the full price table</a>.
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-8">
+            <TrackedLink
+              href="#get-quote"
+              ctaLabel="cost_page_quote_top"
+              className="bg-[#1e40af] hover:bg-[#1e3a8a] text-white text-center px-8 py-3.5 rounded-xl font-bold text-lg transition-colors"
+            >
+              Get a free quote
+            </TrackedLink>
+            <WhatsAppLink placement="cost_page_top" className="text-sm font-semibold text-green-700 hover:underline">
+              or message us on WhatsApp
+            </WhatsAppLink>
+          </div>
 
           <GuideTOC items={toc} />
 
@@ -209,8 +266,8 @@ export default function TurkeyTeethCostPricePage() {
           </div>
           <p className="text-xs text-gray-500 mb-4">
             Figures shown are the ones consistently used across this site&apos;s own price pages at the time of price verification. See{" "}
-            <Link href="/prices/turkey-teeth-cost" className="text-[#1e40af] hover:underline">the full price guide</Link>{" "}
-            for package-specific detail and payment breakdowns.
+            <a href="#accurate-quote" className="text-[#1e40af] hover:underline">how to get an accurate quote</a>{" "}
+            for package-specific detail.
           </p>
 
           <h2 id="additional-procedures" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">Additional Procedures</h2>
@@ -393,7 +450,7 @@ export default function TurkeyTeethCostPricePage() {
         />
       </div>
 
-      <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div id="get-quote" className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-24">
         <QuickLeadForm
           successPath="/prices/turkey-teeth-cost"
           heading="Get an itemised price for your treatment"
@@ -406,7 +463,7 @@ export default function TurkeyTeethCostPricePage() {
         title="Get an Accurate, Personalised Price"
         subtitle="Send your dental photos and we'll confirm your exact treatment plan and itemised cost within 24 hours — free, no obligation."
         buttonText="Get My Free Quote"
-        buttonHref="/book-consultation"
+        buttonHref="#get-quote"
         whatsapp={true}
       />
     </>
