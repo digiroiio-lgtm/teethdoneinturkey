@@ -463,7 +463,7 @@ export default function TurkeyTeethCostPricePage() {
         title="Get an Accurate, Personalised Price"
         subtitle="Send your dental photos and we'll confirm your exact treatment plan and itemised cost within 24 hours — free, no obligation."
         buttonText="Get My Free Quote"
-        buttonHref="/book-consultation"
+        buttonHref="#get-quote"
         whatsapp={true}
       />
     </>
