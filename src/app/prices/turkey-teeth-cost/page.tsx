@@ -16,10 +16,10 @@ export const revalidate = 86400;
 
 const SITE_URL = "https://www.teethdoneinturkey.co.uk";
 const PAGE_URL = `${SITE_URL}/prices/turkey-teeth-cost`;
-const TITLE = "How Much Are Turkey Teeth? 2026 Prices in £ for UK Patients";
+const TITLE = "How Much Are Turkey Teeth? Full Set from £2,800 (2026 UK)";
 const H1 = "How Much Do Turkey Teeth Cost? 2026 Price Guide for UK Patients";
 const DESCRIPTION =
-  "How much do Turkey teeth cost in 2026? Crowns from £130, veneers from £190 and implants from £250. Full-mouth package prices and travel costs for UK patients.";
+  "Turkey teeth cost in 2026: a full set of 20 crowns from £2,800 with hotel and transfers, single crowns from £130, implants from £250. Free itemised quote.";
 const DATE_PUBLISHED = "2026-09-03";
 const DATE_MODIFIED = "2026-11-04";
 

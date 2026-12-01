@@ -356,3 +356,15 @@ Left on purpose: educational mentions that tell patients to ask for and verify a
 | DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
 |---|---|---|---|---|
 | 2026-11-24 | antalya-vs-istanbul, dental-holiday-turkey, teeth-done-in-turkey-guide, why-choose-turkey (incl. meta), is-it-safe, uk-dentist-vs-turkey, risks-of-turkey-teeth, FAQSection | Unsourced superlative and accreditation claims replaced with neutral, checkable wording | Owner confirmed JCI status is unverified; seo-directive section 11 and 23 | Fewer unverifiable claims on YMYL pages |
+
+## 24. Cost page title and meta test (2026-12-01)
+
+Baseline (GSC, UK only, 22–28 Nov 2026): `/prices/turkey-teeth-cost` had 1,277 impressions, 3 clicks (CTR 0.2%), average position 14.7. Top UK queries: "turkey teeth cost" (227, pos 12.0), "how much are turkey teeth" (108, pos 9.2), "how much do turkey teeth cost" (103, pos 10.3), "turkey teeth price full set" (56, pos 17.4), "how much is turkey teeth in pounds" (43), "turkey teeth packages prices" (39). Many queries ask for the full-set price, which the old snippet did not show.
+
+Not done: cross-links with `turkeyteethfinance.co.uk` (owner decision still open, see section 4).
+
+Review after 28 days with UK-only data: CTR and position for the queries above. Do not change the title again before then.
+
+| DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
+|---|---|---|---|---|
+| 2026-12-01 | /prices/turkey-teeth-cost | Title "How Much Are Turkey Teeth? 2026 Prices in £ for UK Patients" to "How Much Are Turkey Teeth? Full Set from £2,800 (2026 UK)"; meta now leads with the 20-crown full-set price (£2,800, hotel and transfers), crowns from £130, implants from £250 | UK CTR 0.2% at position 14.7; "full set" price queries | Higher UK CTR on price queries; no change expected in position |
