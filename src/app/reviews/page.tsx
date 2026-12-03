@@ -4,6 +4,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import CTASection from "@/components/CTASection";
 import FAQSection from "@/components/FAQSection";
 import SourcesList from "@/components/SourcesList";
+import PageJsonLd from "@/components/PageJsonLd";
 
 export const revalidate = 86400;
 
@@ -46,6 +47,7 @@ const faqs = [
 export default function ReviewsPage() {
   return (
     <>
+      <PageJsonLd path="/reviews" name={"Reviews"} />
       <div className="hero-gradient text-white py-16 px-4 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">Patient Reviews</h1>

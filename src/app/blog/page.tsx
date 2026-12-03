@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageJsonLd from "@/components/PageJsonLd";
 
 export const revalidate = 86400;
 
@@ -70,6 +71,7 @@ const tagGroups = [
 export default function BlogPage() {
   return (
     <>
+      <PageJsonLd path="/blog" name={"Blog"} type="CollectionPage" />
       <div className="hero-gradient text-white py-16 px-4 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">Dental Turkey Blog</h1>

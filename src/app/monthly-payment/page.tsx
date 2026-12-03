@@ -6,6 +6,7 @@ import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import ExpertQuote from "@/components/ExpertQuote";
 import FinanceDisclosure from "@/components/FinanceDisclosure";
 import QuickLeadForm from "@/components/QuickLeadForm";
+import PageJsonLd from "@/components/PageJsonLd";
 
 const SITE_URL = "https://www.teethdoneinturkey.co.uk";
 // Bump only when the page content is genuinely reviewed or changed.
@@ -76,6 +77,7 @@ const pageJsonLd = {
 export default function MonthlyPaymentPage() {
   return (
     <>
+      <PageJsonLd path="/monthly-payment" name={"Paying Monthly"} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       {/* ── Hero ── */}
       <div className="hero-gradient text-white py-16 px-4 relative overflow-hidden">

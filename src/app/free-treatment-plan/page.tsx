@@ -3,6 +3,7 @@ import Link from "next/link";
 import CTASection from "@/components/CTASection";
 import QuickLeadForm from "@/components/QuickLeadForm";
 import WhatsAppLink from "@/components/WhatsAppLink";
+import PageJsonLd from "@/components/PageJsonLd";
 
 export const revalidate = 86400;
 
@@ -81,6 +82,7 @@ const faqs = [
 export default function FreeTreatmentPlanPage() {
   return (
     <>
+      <PageJsonLd path="/free-treatment-plan" name={"Free Treatment Plan"} type="WebPage" />
       <div className="hero-gradient text-white py-16 px-4 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-block bg-yellow-400 text-[#1e40af] text-sm font-extrabold px-4 py-1 rounded-full mb-4 uppercase tracking-wide">

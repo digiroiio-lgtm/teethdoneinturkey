@@ -35,3 +35,12 @@ Tüm iç linkler doğrudan hedefe çevrildi (Header, Footer, ana sayfa, /treatme
 
 ## İzleme
 2. ve 4. haftada GSC: hedef 3 sayfanın gösterim/sıra, `/treatments/all-on-6-turkey` dizine eklenme durumu, `generate_lead` (form_path). Düşüşte 301 geri alınabilir, eski içerik git geçmişinde.
+
+## Ek: schema boşlukları (29 Kasım 2026)
+
+| DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
+|---|---|---|---|---|
+| 2026-11-29 | 17 sayfa (`PageJsonLd`) | BreadcrumbList eklendi; 14 sayfaya WebPage / CollectionPage / AboutPage / ContactPage | Canlı taramada bu sayfalarda yalnızca site geneli Organization + WebSite vardı | Sayfa/bölüm ilişkisi netleşir; SERP'te breadcrumb gösterimi |
+| 2026-11-29 | `/treatments/all-on-6-turkey` | Meta açıklama 166 → 153 karakter, doğrulanmamış "written clinic guarantee" ifadesi çıkarıldı | §SİTE başlık/açıklama kuralı, §11 | Snippet kesilmez |
+
+Schema yalnızca sayfayı tanımlar (ad, URL, konum); tedavi, fiyat veya sonuç iddiası içermez.
