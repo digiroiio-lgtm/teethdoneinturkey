@@ -8,8 +8,8 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/uk-dentist-vs-turkey-dentist" },
-  title: "UK vs Turkey Dentist: Training & Cost",
-  description: "UK dentists vs Turkish dentists compared: training, materials, technology and cost, and what those differences mean for your result.",
+  title: { absolute: "Turkish Dentist vs UK Dentist: Training, Rules and Cost" },
+  description: "Thinking of a Turkish dentist? How Turkish and UK dentists compare on training, regulation, materials and cost, and what the differences mean for your result.",
 };
 
 export default function UKvsTurkeyDentistPage() {
@@ -47,7 +47,7 @@ export default function UKvsTurkeyDentistPage() {
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Regulatory Framework</h2>
           <p>In the UK, dentists must be registered with the General Dental Council (GDC) and practices registered with the Care Quality Commission (CQC). In Turkey, dentists are regulated by the Turkish Dentists Union and practices by the Turkish Ministry of Health. For internationally-facing clinics, JCI (Joint Commission International) accreditation provides an additional layer of quality assurance recognised globally.</p>
-          <p><strong>Verdict:</strong> Different regulators, but top Turkish clinics with JCI accreditation meet internationally recognised standards. Always verify accreditation before booking.</p>
+          <p><strong>Verdict:</strong> Different regulators, but a clinic with current JCI accreditation has been inspected against international standards. Always verify accreditation before booking.</p>
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Materials & Technology</h2>
           <p>This is where the comparison is most directly relevant to treatment outcomes. The top Turkish dental clinics use:</p>
@@ -73,7 +73,7 @@ export default function UKvsTurkeyDentistPage() {
               <tbody>
                 {[
                   { t: "Single E-max Veneer", uk: "£800–£1,000", turkey: "£190–£220" },
-                  { t: "Single Implant (incl. crown)", uk: "£2,000–£2,800", turkey: "£250–£650" },
+                  { t: "Single Implant (incl. crown)", uk: "£2,000–£2,800", turkey: "£250–£600" },
                   { t: "All-on-4 Full Arch", uk: "£12,000–£18,000", turkey: "£4,500–£5,500" },
                   { t: "Composite Bonding", uk: "£200–£500/tooth", turkey: "£80–£150/tooth" },
                 ].map((r, i) => (
@@ -104,7 +104,7 @@ export default function UKvsTurkeyDentistPage() {
             <p className="text-gray-600 text-sm mb-4">Get a free personalised treatment plan comparing your options — no obligation to proceed.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/book-consultation" className="inline-block bg-[#1e40af] text-white px-5 py-2.5 rounded-xl font-bold hover:bg-blue-700 transition-colors text-sm">Book Free Consultation</Link>
-              <Link href="/teeth-done-in-turkey-guide" className="inline-block border border-[#1e40af] text-[#1e40af] px-5 py-2.5 rounded-xl font-bold hover:bg-blue-50 transition-colors text-sm">Read Full Guide</Link>
+              <Link href="/guides/teeth-in-turkey" className="inline-block border border-[#1e40af] text-[#1e40af] px-5 py-2.5 rounded-xl font-bold hover:bg-blue-50 transition-colors text-sm">Read Full Guide</Link>
             </div>
           </div>
           <div className="mt-12 pt-8 border-t border-gray-200">
@@ -114,7 +114,7 @@ export default function UKvsTurkeyDentistPage() {
               <span className="font-semibold text-gray-900 text-sm">Veneers Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Treatment guide & pricing</span>
             </Link>
-            <Link href="/treatments/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+            <Link href="/guides/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
               <span className="font-semibold text-gray-900 text-sm">Dental Implants Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Full treatment guide</span>
             </Link>

@@ -24,7 +24,12 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 The sitemap is generated, not hand-maintained.
 
-* `src/app/sitemap.ts` emits one `<url>` per entry in `seo/route-lastmod.json`.
+* `/sitemap.xml` is a sitemap index (`src/app/sitemap.xml/route.ts`) listing one
+  child per section: `/sitemap/{treatments,prices,guides,blog,pages}.xml`.
+  Sections are defined in `src/lib/sitemap-sections.ts`; in Search Console the
+  Page indexing report can be filtered per child sitemap.
+* `src/app/sitemap.ts` (`generateSitemaps`) emits `<loc>` + `<lastmod>` for each
+  entry in `seo/route-lastmod.json`. No `priority`/`changefreq` (Google ignores them).
 * `scripts/update-route-lastmod.mjs` regenerates that manifest by scanning
   `src/app`: every static `page.tsx` is included, while redirect stubs
   (`permanentRedirect(...)`) and `noindex` pages are skipped.

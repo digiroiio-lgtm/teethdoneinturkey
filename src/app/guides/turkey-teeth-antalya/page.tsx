@@ -66,11 +66,11 @@ const faqs = [
   },
   {
     question: "Why choose Antalya for dental implants?",
-    answer: "Antalya has a growing number of clinics with specialist implantologists who work with international patients daily. The main reasons UK patients choose Antalya for implants specifically are: the cost saving (Osstem implants from £250 vs £2,000+ in the UK; Straumann from £800 vs £3,000+), the availability of in-house CBCT scanners and digital workflows at established clinics, and the resort environment that makes a 5–7 day first visit more comfortable. The clinical process — consultation, CT scan, implant placement, temporary restoration — is the same as in the UK. What changes is the cost and the experience around it. Confirm that your chosen clinic has an accredited implantologist on staff, not just a general dentist performing implant procedures.",
+    answer: "Antalya has a growing number of clinics with specialist implantologists who work with international patients daily. The main reasons UK patients choose Antalya for implants specifically are: the cost saving (Osstem implants from £250 vs £2,000+ in the UK; Straumann up to about £600 vs £2,000–£3,000), the availability of in-house CBCT scanners and digital workflows at established clinics, and the resort environment that makes a 5–7 day first visit more comfortable. The clinical process — consultation, CT scan, implant placement, temporary restoration — is the same as in the UK. What changes is the cost and the experience around it. Confirm that your chosen clinic has an accredited implantologist on staff, not just a general dentist performing implant procedures.",
   },
   {
     question: "Can I finance treatment in Antalya?",
-    answer: "Yes. 0% representative APR finance is available for treatment booked through this site. Monthly payments start from approximately £70/month on a 36-month plan for a £2,500 treatment. The finance covers the treatment cost; flights and accommodation are typically paid separately. A soft-search pre-qualification lets you check eligibility without affecting your credit score.",
+    answer: "Some patients spread the cost with credit arranged in the UK. Borrowing is optional, approval is the lender's decision and is never guaranteed, and the monthly payment depends on the offer you receive, so we do not publish monthly figures. Flights and accommodation are typically paid separately.",
   },
 ];
 
@@ -149,7 +149,7 @@ export default function TurkeyTeethAntalyaPage() {
             Antalya has been the primary destination for UK dental patients in Turkey for over fifteen years, and the infrastructure reflects it. Clinics here are structured for international patients — English-speaking coordinators, established hotel partnerships, airport pickup services, and treatment scheduling designed around a 5–7 day stay. Istanbul has more clinics overall but Antalya has more clinics with direct experience of UK patient needs, communication preferences and aftercare expectations.
           </p>
           <p className="text-gray-700 leading-relaxed mb-4">
-            The pricing advantage is substantial: the same E-max porcelain veneers and Straumann or Nobel Biocare implants used in UK private practices cost 65–80% less in Antalya, not because the materials are different but because Turkish clinic overheads and cost of living are significantly lower. For full treatment prices, see the{" "}
+            The pricing advantage is substantial: the same E-max porcelain veneers and Straumann or Nobel Biocare implants used in UK private practices cost roughly 70–90% less in Antalya, not because the materials are different but because Turkish clinic overheads and cost of living are significantly lower. For full treatment prices, see the{" "}
             <Link href="/prices/turkey-teeth-cost" className="text-[#1e40af] font-semibold hover:underline">Turkey teeth cost guide</Link>.
           </p>
 
@@ -246,7 +246,7 @@ export default function TurkeyTeethAntalyaPage() {
           </p>
           <p className="text-gray-700 leading-relaxed mb-4">
             For a detailed breakdown of package inclusions for veneers specifically, see the{" "}
-            <Link href="/guides/veneers-turkey-packages" className="text-[#1e40af] font-semibold hover:underline">Veneers Turkey Packages guide</Link>. For generic package content across all treatments, see{" "}
+            <Link href="/prices/veneers-turkey-cost#veneer-packages" className="text-[#1e40af] font-semibold hover:underline">veneer packages section of our veneers cost guide</Link>. For generic package content across all treatments, see{" "}
             <Link href="/guides/turkey-teeth-packages" className="text-[#1e40af] font-semibold hover:underline">Turkey Teeth Packages: What Is Included</Link>.
           </p>
 
@@ -268,7 +268,7 @@ export default function TurkeyTeethAntalyaPage() {
 
           <h2 id="payment" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">Paying for Treatment in Antalya</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            Treatment is quoted in GBP for UK patients and can be paid by card or bank transfer. A deposit is usually required to secure your dates. For patients who prefer to spread the cost, 0% representative APR finance is available for treatment booked through this site — monthly payments start from approximately £70/month on a 36-month plan. See{" "}
+            Treatment is quoted in GBP for UK patients and can be paid by card or bank transfer. A deposit is usually required to secure your dates. For patients who prefer to spread the cost, credit arranged in the UK is an option; it is optional, approval is the lender&apos;s decision and the monthly payment depends on the offer, so we do not publish monthly figures. See{" "}
             <Link href="/finance-options-uk" className="text-[#1e40af] font-semibold hover:underline">Turkey Teeth Finance Options</Link>{" "}
             for illustrative payment examples, or{" "}
             <Link href="/finance-options-uk" className="text-[#1e40af] font-semibold hover:underline">Dental Finance Options UK</Link>{" "}

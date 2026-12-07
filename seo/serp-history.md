@@ -7,6 +7,141 @@ rewritten again.
 
 ---
 
+## 2026-11-04 (UK price answer and implant summary)
+
+| DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
+|---|---|---|---|---|
+| 2026-11-04 | `/prices/turkey-teeth-cost`, `llms.txt`, `llms-full.txt` | Clarify starting prices and package inclusions, qualify UK comparisons, align implant brand and crown details | Cost intent and inconsistent summaries | Clearer search snippets and more consistent answers |
+
+---
+
+## 2026-10-29 (Straumann UK comparator aligned, owner decision)
+
+After capping Straumann at about £600, the paired UK comparator (£3,000–£4,500,
+unsourced) was replaced with the site's single-implant UK range of
+£2,000–£3,000 used on every other page. Savings shown as ~70–80%. Changed in
+`/prices/turkey-teeth-cost`, `/guides/dental-implants-turkey`,
+`/guides/turkey-teeth-antalya`, `llms.txt` and `llms-full.txt`. Not changed:
+the "Implant + Bone Graft" row (£3,000–£4,500) on
+`/blog/implants-cost-uk-vs-turkey`, a different treatment. **Assumption:** no
+UK Straumann-specific figure was provided, so the generic range was reused.
+
+| DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
+|---|---|---|---|---|
+| 2026-10-29 | 3 pages + llms files | Straumann UK £3,000–£4,500 → £2,000–£3,000 | consistency with £250–£600 Turkey range | consistent facts for AI answers |
+
+---
+
+## 2026-10-29 (single-implant price aligned site-wide, owner decision)
+
+Owner decision: a single implant with crown is **£250–£600 in Turkey depending on
+the implant brand** (entry-level Osstem at the low end, premium brands such as
+Straumann at the top). This closes the open question from the previous entries
+(£250 vs £420–£600 vs £650).
+
+- Replaced £420–£600, £250–£650 and £650 with £250–£600 (`/blog/implants-cost-uk-vs-turkey`, `/monthly-payment`, `/blog/uk-dentist-vs-turkey-dentist`, `/blog/single-tooth-implant-turkey-cost`, `/blog/finance-dental-implants-turkey-uk-patients`, `/guides/cant-afford-dental-treatment-uk`).
+- Capped Straumann "from £800 / up to £800" at about £600 (`/prices/turkey-teeth-cost`, `/guides/dental-implants-turkey`, `/guides/turkey-teeth-antalya`, `/blog/full-mouth-implants-uk-vs-turkey`, `/price-calculator`, `llms.txt`, `llms-full.txt`). **Check:** these pages' UK comparator for Straumann (£3,000–£4,500) was left unchanged.
+- Monthly figures for a single implant were below the £500 plan minimum (£7, £14, £18/mo). Now shown at £600: £17/mo over 36 months at 0% (£50 over 12, £25 over 24); 3 implants £1,800 = £50/mo.
+- "From £250" headline statements were left as they are: they remain true as the lower bound.
+- Savings percentages recomputed from the ranges (70–92%). Not changed: the Hollywood/veneer rows and the root-canal monthly figures.
+
+| DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
+|---|---|---|---|---|
+| 2026-10-29 | 16 pages + llms files (see above) | single implant price £250–£600 by brand, monthly figures at £600 | contradictory prices across pages | consistent facts for AI answers |
+
+---
+
+## 2026-10-29 (AI-prompt optimisation, medium prompts 10–12)
+
+Same rule: no new URLs. Unverifiable claims were qualified or removed (§23).
+
+- `/blog/is-it-safe-to-get-teeth-done-in-turkey`: short answer now says "can be safe, not risk-free"; removed "over half a million patients", "equivalent to NHS-quality oversight" and "overwhelming majority excellent". Reviewer badge date left at September 2026 (no new review claimed).
+- `/blog/implants-cost-uk-vs-turkey`: meta/schema aligned to the body's £420–£600 (was "from £250"); removed "£14/month" single-implant figure (below the £500 plan minimum) and "government policy of supporting medical tourism". **Open owner question remains:** single-implant price (£250 vs £420–£600 vs £650 across pages).
+- `/reviews`: removed "5.0 average from 500+ reviews" (no verifiable source); labelled the eight accounts as patient-submitted and unverified. **Owner action:** confirm the testimonials are real and consented; add a genuine Google/Trustpilot rating only with its source link.
+
+| DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
+|---|---|---|---|---|
+| 2026-10-29 | /blog/is-it-safe-to-get-teeth-done-in-turkey | short answer, FAQ, sources, claims qualified | prompt 10 | AI answer citation |
+| 2026-10-29 | /blog/implants-cost-uk-vs-turkey | short answer, FAQ, sources, price alignment, dateModified | prompt 11 | AI answer citation |
+| 2026-10-29 | /reviews | intro answer, FAQ, sources, removed unverified rating | prompt 12 | AI answer citation, lower trust risk |
+
+---
+
+## 2026-10-29 (AI-prompt optimisation for 9 tracked prompts)
+
+Nine UK prompts were added to the AI visibility tracker. All nine already had an
+owning page, so **no new URL was created** (new finance/cost URLs would
+cannibalise the existing cluster). Thin pages were given a direct answer, FAQ
+(visible = FAQPage JSON-LD), dated `dateModified` and sourced context.
+`/prices/turkey-teeth-cost` (prompt 6) already had quick answer + FAQ: untouched.
+`/finance-options-uk` body untouched except one new section.
+
+Removed from `/blog/can-you-pay-monthly-for-teeth-in-turkey`: the Single Implant
+(£650) and Smile Makeover (£5,000) rows, which conflicted with other pages'
+published prices (open owner question remains). "Bad credit ✓" in the
+finance-explained table was qualified to "Considered, not guaranteed".
+
+| DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
+|---|---|---|---|---|
+| 2026-10-29 | /blog/full-set-veneers-turkey-cost | short answer, FAQ, 36-month illustration table, dateModified | prompt 7 | AI answer citation |
+| 2026-10-29 | /blog/hollywood-smile-turkey-cost | short answer, FAQ, qualified finance line, dateModified | prompt 8 | AI answer citation |
+| 2026-10-29 | /blog/will-uk-dentists-fix-turkey-teeth | short answer, FAQ, sources (GDC, BDA, NHSBSA), dateModified | prompt 9 | AI answer citation |
+| 2026-10-29 | /blog/can-you-pay-monthly-for-teeth-in-turkey | FAQPage JSON-LD, removed 2 conflicting rows, dateModified | prompt 1 | AI answer citation |
+| 2026-10-29 | /blog/dental-tourism-finance-explained | short answer, FAQ, sources, qualified claims, dateModified | prompt 4 | AI answer citation |
+| 2026-10-29 | /finance-options-uk | new section #best-options-veneers-implants | prompt 3 | AI answer citation |
+
+Re-measure in the prompt tracker after 2 weeks before further rewrites.
+
+---
+
+## 2026-10-27 (payment-plans consolidation, approved by the site owner)
+
+`/blog/dental-treatment-turkey-payment-plans` (~720 words, last touched January,
+3 inlinks) had zero impressions while `/finance-options-uk` (~2,500 words) is the
+page that earns the finance clicks and already covers plans, examples and bad
+credit. It was one of four posts with the same finance intent.
+
+- **MERGE.** 301 `/blog/dental-treatment-turkey-payment-plans` →
+  `/finance-options-uk`. Removed from the blog index, the link registry and
+  `llms.txt`; `/monthly-payment` now links to `/finance-options-uk#how-to-apply`.
+- **Ported** the two things the finance page had delegated to the post:
+  the eligibility list and the 7-step application walkthrough (new section
+  `#how-to-apply`). **Not ported:** the line "we work with providers for all
+  credit profiles" (contradicts the no-guaranteed-approval wording) and the
+  "Smile Makeover £5,000 / £139" row (conflicts with the finance page's figures).
+- Other finance posts left untouched (`can-you-pay-monthly-for-teeth-in-turkey`,
+  `dental-tourism-finance-explained`, `finance-dental-implants-turkey-uk-patients`);
+  judge them on data before any further merge.
+
+| DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
+|---|---|---|---|---|
+| 2026-10-27 | /blog/dental-treatment-turkey-payment-plans | 301 → /finance-options-uk (+ #how-to-apply section) | Duplicate finance intent, 0 impressions | Finance intent concentrated on the page that earns clicks |
+
+---
+
+## 2026-10-27 (implant-cost consolidation, approved by the site owner)
+
+`/prices/dental-implants-turkey-cost` had zero impressions since launch
+(also noted on 09-11) while `/blog/implants-cost-uk-vs-turkey` earned 592
+impressions on 2 Sep – 14 Oct. Same duplicate-suppression pattern as the
+full-mouth merge.
+
+- **MERGE.** 301 `/prices/dental-implants-turkey-cost` →
+  `/blog/implants-cost-uk-vs-turkey`; the older `/dental-implants-turkey-cost`
+  stub now points straight at the blog (no chain). Internal links in 15 pages,
+  the footer, `llms.txt`, the link registry and the audit script were updated
+  in the same change.
+- **Nothing ported.** The price page's brand rows (£250 / £430 / £930, with
+  "£250 incl. crown") conflict with the blog's single-implant range
+  (£420–£600 incl. crown), and its "5–10 year written guarantee" FAQ is
+  unsourced. Open owner question: which single-implant figure is correct.
+
+| DATE | URL/TEMPLATE | CHANGE | REASON | EXPECTED EFFECT |
+|---|---|---|---|---|
+| 2026-10-27 | /prices/dental-implants-turkey-cost | 301 → /blog/implants-cost-uk-vs-turkey | Duplicate intent, 0 impressions since launch | One URL owns the implant-cost intent |
+
+---
+
 ## 2026-10-16 (full-mouth cluster consolidation)
 
 GSC 2 Sep – 14 Oct: `/blog/full-mouth-implants-uk-vs-turkey` recorded 95
@@ -37,6 +172,7 @@ suppression pattern as the 09-11 run, and the blog is the ranking asset.
 | 2026-10-16 | /guides/full-mouth-dental-implants-turkey-cost | 301 → /blog/full-mouth-implants-uk-vs-turkey | Duplicate intent, 0 impressions in 31 days | One URL owns the intent; fewer "not indexed" URLs |
 | 2026-10-16 | /blog/full-mouth-implants-uk-vs-turkey | Added bridge-type section, dateModified | Content merged from the guide | Slightly deeper answer for cost queries |
 | 2026-10-16 | /blog/e-max-vs-zirconia-veneers-turkey, /blog/full-set-veneers-turkey-cost | Labelled £220 as full zirconia veneer, added £130 zirconia crown note + link | Same word 'zirconia' was priced £130 on cost pages and £220 on these posts (two products, owner-confirmed) | No contradictory prices for one product |
+| 2026-10-27 | /guides/turkey-teeth-packages | Added 'Can you pay for a Turkey teeth package monthly?' section + FAQ (existing monthly figures, links to /monthly-payment and /finance-options-uk#bad-credit) | GSC 28d: 'turkey teeth packages pay monthly' 89 impr / 141 since 2 Sep, 0 clicks; page had no monthly-payment content | First clicks on the packages + pay monthly cluster; judge after 14 days |
 
 ---
 

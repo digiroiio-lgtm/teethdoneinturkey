@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 import AiReferralTracking from "@/components/AiReferralTracking";
+import AnalyticsEvents from "@/components/AnalyticsEvents";
 import RouteBreadcrumb from "@/components/RouteBreadcrumb";
 
 // GA4 (Google Analytics)
@@ -144,12 +145,15 @@ const graph = {
 
 export default function RootLayout({
   children,
+  structuredData,
 }: Readonly<{
   children: React.ReactNode;
+  structuredData: React.ReactNode;
 }>) {
   return (
     <html lang="en-GB">
       <head>
+        {structuredData}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
@@ -176,6 +180,7 @@ export default function RootLayout({
           `}
         </Script>
         <AiReferralTracking />
+        <AnalyticsEvents />
         <Header />
         <main>
           <RouteBreadcrumb />

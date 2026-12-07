@@ -8,20 +8,20 @@ import RelatedLinksGrid from "@/components/RelatedLinksGrid";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
+import QuickLeadForm from "@/components/QuickLeadForm";
+import TrackedLink from "@/components/TrackedLink";
+import WhatsAppLink from "@/components/WhatsAppLink";
 
 export const revalidate = 86400;
 
 const SITE_URL = "https://www.teethdoneinturkey.co.uk";
 const PAGE_URL = `${SITE_URL}/prices/turkey-teeth-cost`;
-const TITLE = "How Much Do Turkey Teeth Cost? 2026 UK Price Guide";
+const TITLE = "How Much Are Turkey Teeth? Full Set from £2,800 (2026 UK)";
 const H1 = "How Much Do Turkey Teeth Cost? 2026 Price Guide for UK Patients";
 const DESCRIPTION =
-  "Turkey teeth cost from £130 per tooth. 2026 prices in pounds for veneers, crowns, implants and full-mouth packages, with UK comparison and finance.";
+  "Turkey teeth cost in 2026: a full set of 20 crowns from £2,800 with hotel and transfers, single crowns from £130, implants from £250. Free itemised quote.";
 const DATE_PUBLISHED = "2026-09-03";
-// Content last revised 2026-09-08. The 2026-09-11 change moved this page from
-// /guides/turkey-teeth-cost to this URL without altering the substance, so the
-// modified date is deliberately not bumped.
-const DATE_MODIFIED = "2026-09-08";
+const DATE_MODIFIED = "2026-11-04";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/prices/turkey-teeth-cost" },
@@ -49,7 +49,7 @@ const toc = [
 const faqs = [
   {
     question: "How much do teeth cost in Turkey?",
-    answer: "Individual treatments on this site start from £130 for a zirconia crown, £190 for a porcelain (E-max) veneer, and £250 for a dental implant. Full packages start from £2,800 for a 20-crown Hollywood Smile and £5,600 for an All-on-6 full-arch implant package, both all-inclusive of hotel and transfers. Your own price depends on which treatment, how many teeth, and which materials you choose.",
+    answer: "Published starting prices are £130 per zirconia crown, £190 per E-max porcelain veneer and £250 for an Osstem implant with crown. Full packages start from £2,800 for a 20-crown Hollywood Smile and £5,600 for an All-on-6 full-arch implant package, both all-inclusive of hotel and transfers. Your own price depends on which treatment, how many teeth, and which materials you choose.",
   },
   {
     question: "What does a full set of “turkey teeth” cost?",
@@ -61,7 +61,7 @@ const faqs = [
   },
   {
     question: "Is dental treatment in Turkey really cheaper than the UK?",
-    answer: "Yes, based on the price comparisons published across this site — most individual treatments and packages show a 65–90% saving versus equivalent UK private dental prices. This reflects lower clinic overheads, staff costs and cost of living in Turkey, not lower-quality materials or less qualified dentists.",
+    answer: "The examples in this guide show lower published treatment prices in Turkey than the UK private prices used for comparison. The difference depends on the procedure and what each quote includes. Compare the same treatment, materials, travel and aftercare costs.",
   },
   {
     question: "Do Turkey teeth packages include hotel and flights?",
@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     question: "Can I pay monthly for teeth in Turkey?",
-    answer: "Yes. Monthly payment plans are available from £82/month with 0% interest over 12, 24 or 36 months, according to this site's monthly payment page. Exact monthly figures depend on the treatment total and the term you choose.",
+    answer: "Some patients do, using credit arranged in the UK. Whether you are offered credit, and on what terms, is the lender's decision and is not guaranteed. The monthly payment depends on the offer you receive, so we do not publish monthly figures.",
   },
   {
     question: "Why do implant and add-on procedure prices vary between pages on this site?",
@@ -113,7 +113,7 @@ const costRows = [
   { treatment: "Porcelain (E-max) Veneer (per tooth)", turkey: "From £190", uk: "£800–£1,000", saving: "~78%" },
   { treatment: "Composite Veneer/Bonding (per tooth)", turkey: "From £90", uk: "£300–£500", saving: "~75%" },
   { treatment: "Dental Implant (Osstem, + crown)", turkey: "From £250", uk: "£2,000–£3,000", saving: "~88%" },
-  { treatment: "Dental Implant (Straumann, + crown)", turkey: "From £800", uk: "£3,000–£4,500", saving: "~80%" },
+  { treatment: "Dental Implant (Straumann, + crown)", turkey: "Up to ~£600", uk: "£2,000–£3,000", saving: "~70–80%" },
   { treatment: "All-on-4 (per arch, all-inclusive)", turkey: "From £4,500", uk: "£15,000+", saving: "70%+" },
   { treatment: "All-on-6 (per arch, all-inclusive)", turkey: "From £5,600", uk: "£15,000–£22,000", saving: "~70%" },
   { treatment: "Hollywood Smile — 20 crowns (package)", turkey: "£2,800", uk: "£20,000–£30,000", saving: "~87%" },
@@ -125,6 +125,17 @@ const costRows = [
   { treatment: "Dental Cleaning", turkey: "£60", uk: "£100–£200", saving: "~60%" },
   { treatment: "Teeth Whitening (with cleaning)", turkey: "From £250", uk: "£400–£700", saving: "~50%" },
 ];
+
+// Short table near the top: picked from costRows by name so the figures can
+// never drift from the full table further down the page.
+const SHORT_TABLE_TREATMENTS = [
+  "Zirconia Crown (per tooth)",
+  "Porcelain (E-max) Veneer (per tooth)",
+  "Dental Implant (Osstem, + crown)",
+  "All-on-4 (per arch, all-inclusive)",
+  "Hollywood Smile — 20 crowns (package)",
+];
+const shortRows = costRows.filter((r) => SHORT_TABLE_TREATMENTS.includes(r.treatment));
 
 export default function TurkeyTeethCostPricePage() {
   return (
@@ -142,6 +153,13 @@ export default function TurkeyTeethCostPricePage() {
             What determines price, a full UK-vs-Turkey comparison, package pricing, and how to get an accurate personalised quote.
           </p>
           <p className="mt-3 text-sm text-blue-300/70">✓ Prices last verified: June 2026</p>
+          <TrackedLink
+            href="#get-quote"
+            ctaLabel="cost_page_quote_hero"
+            className="inline-block mt-5 bg-white text-[#1e40af] px-8 py-3.5 rounded-xl font-bold text-lg hover:bg-blue-50 transition-colors shadow-lg"
+          >
+            Get a free quote
+          </TrackedLink>
         </div>
       </div>
 
@@ -151,8 +169,46 @@ export default function TurkeyTeethCostPricePage() {
 
           <h2 id="quick-answer" className="text-xl font-bold text-gray-900 mt-6 mb-2 scroll-mt-24">Quick Answer: How Much Do Teeth Cost in Turkey?</h2>
           <p className="text-gray-700 leading-relaxed mb-6 bg-blue-50/60 border border-blue-100 rounded-xl p-4">
-            Individual treatments in Turkey typically start from £130 for a zirconia crown, £190 for a porcelain veneer, and £250 for a dental implant. All-inclusive packages (hotel and transfers included) start from around £2,800. UK private-dentistry prices for the same treatments are typically 65–90% higher. Exact cost depends on the treatment, materials, and number of teeth involved.
+            Published starting prices are £130 per zirconia crown, £190 per E-max porcelain veneer and £250 for an Osstem implant with crown. A 20-crown zirconia package starts at £2,800 including hotel and transfers. These are indicative starting prices. Your total depends on the number of teeth, the materials and any additional treatment. Flights are separate. For two worked examples, see{" "}
+            <a href="#total-cost" className="text-[#1e40af] font-semibold hover:underline">what a UK patient actually pays in total</a>.
           </p>
+
+          <div className="overflow-x-auto rounded-2xl ring-1 ring-gray-200 mb-3">
+            <table className="w-full bg-white text-sm">
+              <caption className="sr-only">Indicative Turkey and UK prices for common treatments</caption>
+              <thead>
+                <tr className="bg-gradient-to-r from-[#1e3a8a] to-[#1e40af] text-white">
+                  <th scope="col" className="px-3 sm:px-4 py-3 text-left font-semibold">Treatment</th>
+                  <th scope="col" className="px-3 sm:px-4 py-3 text-right font-semibold">Turkey</th>
+                  <th scope="col" className="px-3 sm:px-4 py-3 text-right font-semibold">UK</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shortRows.map((r, i) => (
+                  <tr key={r.treatment} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
+                    <td className="px-3 sm:px-4 py-3 font-medium text-gray-800">{r.treatment}</td>
+                    <td className="px-3 sm:px-4 py-3 text-right text-[#1e40af] font-bold whitespace-nowrap">{r.turkey}</td>
+                    <td className="px-3 sm:px-4 py-3 text-right text-gray-600">{r.uk}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-500 mb-4">
+            Indicative prices, flights not included. <a href="#full-mouth-packages" className="text-[#1e40af] hover:underline">See the full price table</a>.
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-8">
+            <TrackedLink
+              href="#get-quote"
+              ctaLabel="cost_page_quote_top"
+              className="bg-[#1e40af] hover:bg-[#1e3a8a] text-white text-center px-8 py-3.5 rounded-xl font-bold text-lg transition-colors"
+            >
+              Get a free quote
+            </TrackedLink>
+            <WhatsAppLink placement="cost_page_top" className="text-sm font-semibold text-green-700 hover:underline">
+              or message us on WhatsApp
+            </WhatsAppLink>
+          </div>
 
           <GuideTOC items={toc} />
 
@@ -161,7 +217,7 @@ export default function TurkeyTeethCostPricePage() {
               "Individual treatments start from £130 (zirconia crown) and £190 (E-max veneer); implants start from £250.",
               "All-inclusive packages (hotel + transfers) start from £2,800 for a 20-crown Hollywood Smile.",
               "Full-arch implant options: All-on-4 from £4,500/arch, All-on-6 from £5,600/arch — both all-inclusive.",
-              "0% finance is available from £82/month over 12, 24 or 36 months.",
+              "If you choose to borrow, the lender sets the terms; approval is not guaranteed and we do not publish monthly figures.",
               "Flights, and some optional add-ons, are not included in package prices — confirm exactly what's covered before booking.",
             ]}
           />
@@ -173,7 +229,7 @@ export default function TurkeyTeethCostPricePage() {
 
           <h2 id="implant-costs" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">Implant Costs</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            A single dental implant with crown starts from £250 using an entry-level brand (Osstem), rising for premium brands. Full-arch implant treatment is priced per arch: All-on-4 from £4,500 and All-on-6 from £5,600, both all-inclusive of hotel and transfers. See the full{" "}
+            A single dental implant with crown is £250–£600 depending on the brand, from £250 for an entry-level brand (Osstem) up to about £600 for premium brands. Full-arch implant treatment is priced per arch: All-on-4 from £4,500 and All-on-6 from £5,600, both all-inclusive of hotel and transfers. See the full{" "}
             <Link href="/guides/dental-implants-turkey" className="text-[#1e40af] font-semibold hover:underline">Dental Implants in Turkey Guide</Link>{" "}
             for a brand-by-brand breakdown and the clinical process.
           </p>
@@ -209,9 +265,9 @@ export default function TurkeyTeethCostPricePage() {
             </table>
           </div>
           <p className="text-xs text-gray-500 mb-4">
-            Figures shown are the ones consistently used across this site&apos;s own price pages as of {DATE_MODIFIED}. See{" "}
-            <Link href="/prices/turkey-teeth-cost" className="text-[#1e40af] hover:underline">the full price guide</Link>{" "}
-            for package-specific detail and payment breakdowns.
+            Figures shown are the ones consistently used across this site&apos;s own price pages at the time of price verification. See{" "}
+            <a href="#accurate-quote" className="text-[#1e40af] hover:underline">how to get an accurate quote</a>{" "}
+            for package-specific detail.
           </p>
 
           <h2 id="additional-procedures" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">Additional Procedures</h2>
@@ -231,9 +287,77 @@ export default function TurkeyTeethCostPricePage() {
             for what to expect and how long to plan for your trip.
           </p>
 
+          <h2 id="total-cost" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">What a UK Patient Actually Pays in Total</h2>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            The package price is not the whole bill, because flights are booked separately. Two worked examples, both using packages that already include hotel and airport transfers, with a UK–Antalya return flight added at the low and high ends of the rough range below (from about £30–£50 for an early winter booking to about £600 for a last-minute summer one):
+          </p>
+          <div className="overflow-x-auto rounded-xl mb-3">
+            <table className="w-full text-sm bg-white border border-gray-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr className="bg-gray-100 text-gray-700">
+                  <th className="px-4 py-3 text-left">Example</th>
+                  <th className="px-4 py-3 text-right">Package (hotel + transfers)</th>
+                  <th className="px-4 py-3 text-right">Return flight (rough range)</th>
+                  <th className="px-4 py-3 text-right">Total from the UK</th>
+                  <th className="px-4 py-3 text-right">UK private price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { e: "Hollywood Smile, 20 zirconia crowns", p: "£2,800", f: "about £30–£600", t: "about £2,850–£3,400", u: "£20,000–£30,000" },
+                  { e: "All-on-4, one arch", p: "£4,500", f: "about £30–£600", t: "about £4,550–£5,100", u: "£15,000+" },
+                ].map((r, i) => (
+                  <tr key={r.e} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
+                    <td className="px-4 py-3 font-medium text-gray-800">{r.e}</td>
+                    <td className="px-4 py-3 text-right">{r.p}</td>
+                    <td className="px-4 py-3 text-right">{r.f}</td>
+                    <td className="px-4 py-3 text-right text-[#1e40af] font-bold">{r.t}</td>
+                    <td className="px-4 py-3 text-right text-gray-600">{r.u}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-500 mb-4">
+            Indicative figures, not a quote. Package and UK prices are the ones published on this site on 30 October 2026. The flight range is a rough guide taken from the fare sites named below, not a fare we can offer, and it excludes hold luggage and travel to your departure airport. Anything outside your written treatment plan, such as extra treatment or additional hotel nights, is paid separately.
+          </p>
+
+          <h3 id="flight-costs-by-month" className="text-xl font-bold text-gray-900 mt-8 mb-3 scroll-mt-24">When You Fly Changes the Total: UK to Antalya by Season and Booking Time</h3>
+          <p className="text-gray-700 leading-relaxed mb-4">
+            Fares follow the UK school calendar and how early you book. Because treatment dates are usually flexible, choosing a quiet month and booking ahead is the simplest way to lower the total. As a rough guide for a return economy flight from the UK:
+          </p>
+          <div className="overflow-x-auto rounded-xl mb-3">
+            <table className="w-full text-sm bg-white border border-gray-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr className="bg-gray-100 text-gray-700">
+                  <th className="px-4 py-3 text-left">When you fly and book</th>
+                  <th className="px-4 py-3 text-left">Rough return fare</th>
+                  <th className="px-4 py-3 text-left">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { w: "Winter (November–February), booked ahead", f: "about £30–£100", n: "In quiet weeks, early bookings can find returns around £30–£40. Christmas and New Year weeks cost more." },
+                  { w: "Spring and autumn (March–June, September–October)", f: "in between", n: "Easter, late-May and late-October half-term weeks are dearer. Dates outside them are usually cheaper." },
+                  { w: "Summer holidays (July–August), typical", f: "about £300–£400", n: "School holiday demand pushes comparison-site averages up." },
+                  { w: "Summer holidays (July–August), last minute", f: "about £300–£600 or more", n: "Late bookings in peak weeks can climb well above the typical level." },
+                ].map((r, i) => (
+                  <tr key={r.w} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
+                    <td className="px-4 py-3 font-medium text-gray-800">{r.w}</td>
+                    <td className="px-4 py-3 text-[#1e40af] font-semibold whitespace-nowrap">{r.f}</td>
+                    <td className="px-4 py-3 text-gray-600">{r.n}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-500 mb-4">
+            Rounded, indicative ranges based on fare-comparison snapshots (Skyscanner, Kayak, Cheapflights) viewed on 30 October 2026 and typical booking patterns, not a quote. Fares change daily and differ by airport, airline and baggage, and the comparison sites do not agree with each other. Check live fares for your own dates. Package prices on this page include hotel and airport transfers in Turkey; flights are always separate.
+          </p>
+
           <h2 id="uk-vs-turkey" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">UK vs Turkey Comparison</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            Across every treatment compared on this site, Turkey pricing is consistently 65–90% lower than equivalent UK private dental prices. The gap reflects lower clinic overheads, staff costs and general cost of living in Turkey — not lower-quality materials, since the same international implant and veneer brands used in UK practices (Straumann, Nobel Biocare, Ivoclar E-max) are used by partner clinics in Turkey.
+            Compare like-for-like written quotes, including the implant brand or crown material, the number of teeth, any extra procedures and aftercare. Add flights and any separate accommodation or transfers to the Turkey quote before comparing the total with a UK private quote.
           </p>
 
           <h2 id="why-cheaper" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">Why Is Dental Treatment Cheaper in Turkey?</h2>
@@ -252,11 +376,11 @@ export default function TurkeyTeethCostPricePage() {
 
           <h2 id="finance" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">Finance &amp; Monthly Payment</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            Where finance is factually available on this site, monthly payment plans start from £82/month with 0% interest over 12, 24 or 36 months. Monthly figures scale with the total treatment cost and the term selected — see{" "}
-            <Link href="/monthly-payment" className="text-[#1e40af] font-semibold hover:underline">what each treatment costs per month</Link>{" "}
+            Some patients spread the cost of treatment with credit arranged in the UK. Borrowing is optional, and the monthly payment depends on the amount borrowed, the term, the interest rate and any fees in the lender&apos;s offer, so this guide shows treatment prices rather than monthly figures. See{" "}
+            <Link href="/monthly-payment" className="text-[#1e40af] font-semibold hover:underline">paying monthly: what to know</Link>{" "}
             or{" "}
-            <Link href="/finance-options-uk" className="text-[#1e40af] font-semibold hover:underline">how UK dental finance works, including dental loans and bad credit</Link>{" "}
-            for eligibility and how to pre-qualify.
+            <Link href="/finance-options-uk" className="text-[#1e40af] font-semibold hover:underline">how UK dental finance works, including dental loans and difficult credit histories</Link>{" "}
+            for what to check before you borrow. We are an Introducer Appointed Representative of Ideal Sales Solutions Ltd, trading as Ideal4Finance, a credit broker; we do not lend or give credit advice.
           </p>
 
           <h2 id="accurate-quote" className="text-2xl font-bold text-gray-900 mt-10 mb-3 scroll-mt-24">Getting an Accurate, Personalised Quotation</h2>
@@ -284,18 +408,40 @@ export default function TurkeyTeethCostPricePage() {
         />
 
         <RelatedLinksGrid
-          title="Related Guides"
+          title="Treatment Guides"
           links={[
-            { title: "Teeth in Turkey: The Complete UK Patient Guide", desc: "The primary guide covering treatment, process, safety and cost.", href: "/guides/teeth-in-turkey" },
-            { title: "Dental Implants in Turkey: Complete Guide", desc: "Brands, procedure, timelines, and implant-specific costs.", href: "/guides/dental-implants-turkey" },
-            { title: "Turkey Teeth Finance", desc: "Pay monthly for Turkey teeth. 0% APR payment plans and bad credit options explained.", href: "/finance-options-uk" },
+            { title: "Veneers in Turkey", desc: "Materials, process and a UK price comparison.", href: "/treatments/veneers-turkey" },
+            { title: "All-on-4 Implants", desc: "Full-arch treatment, typical stay and a UK price comparison.", href: "/treatments/all-on-4-turkey" },
+            { title: "Full Smile Makeover", desc: "What a combined plan can include and how it is priced.", href: "/treatments/full-smile-makeover-turkey" },
+            { title: "All-on-6 Implants", desc: "Full-arch treatment on six implants, typical stay and a UK price comparison.", href: "/treatments/all-on-6-turkey" },
           ]}
         />
 
         <RelatedLinksGrid
+          title="Related Guides"
+          links={[
+            { title: "Teeth in Turkey: The Complete UK Patient Guide", desc: "The primary guide covering treatment, process, safety and cost.", href: "/guides/teeth-in-turkey" },
+            { title: "Dental Implants in Turkey: Complete Guide", desc: "Brands, procedure, timelines, and implant-specific costs.", href: "/guides/dental-implants-turkey" },
+            { title: "Turkey Teeth Finance", desc: "Paying monthly for Turkey teeth: payment plans, loans and what to check.", href: "/finance-options-uk" },
+          ]}
+        />
+
+        <p className="text-sm text-gray-600 -mt-6 mb-10">
+          Polish speaker living in the UK? Our Polish-language guide to Antalya prices in pounds:{" "}
+          <a
+            href="https://leczeniezebowwturcji.pl/uk/ceny-leczenia-zebow-w-turcji-w-funtach"
+            lang="pl"
+            hrefLang="pl"
+            className="text-[#1e40af] font-semibold hover:underline"
+          >
+            Ile kosztuje leczenie zębów w Antalyi w funtach?
+          </a>
+        </p>
+
+        <RelatedLinksGrid
           title="Related Blog Articles"
           links={[
-            { title: "Can You Pay Monthly for Teeth in Turkey?", desc: "Monthly payment plans and 0% interest options explained.", href: "/blog/can-you-pay-monthly-for-teeth-in-turkey" },
+            { title: "Turkey Teeth Finance and Payment Plans", desc: "What UK patients should know about paying monthly for treatment in Turkey.", href: "/finance-options-uk" },
             { title: "Full Mouth Implants: UK vs Turkey", desc: "Full-mouth implant cost comparison in detail.", href: "/blog/full-mouth-implants-uk-vs-turkey" },
             { title: "Why Is Dental Care Cheaper in Turkey?", desc: "The real reasons behind the price difference.", href: "/blog/why-are-dental-treatments-cheaper-in-turkey" },
             { title: "Hollywood Smile Turkey Cost", desc: "Zirconia crown package pricing in detail.", href: "/blog/hollywood-smile-turkey-cost" },
@@ -304,11 +450,20 @@ export default function TurkeyTeethCostPricePage() {
         />
       </div>
 
+      <div id="get-quote" className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-24">
+        <QuickLeadForm
+          successPath="/prices/turkey-teeth-cost"
+          heading="Get an itemised price for your treatment"
+          subheading="Leave your name and number and a UK patient coordinator will call or WhatsApp you to talk through a written treatment plan and cost."
+          note="Free and no obligation. Your details are used only to answer your request."
+        />
+      </div>
+
       <CTASection
         title="Get an Accurate, Personalised Price"
         subtitle="Send your dental photos and we'll confirm your exact treatment plan and itemised cost within 24 hours — free, no obligation."
         buttonText="Get My Free Quote"
-        buttonHref="/book-consultation"
+        buttonHref="#get-quote"
         whatsapp={true}
       />
     </>

@@ -8,8 +8,8 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/aftercare-for-dental-work-in-turkey" },
-  title: "Aftercare for Dental Work in Turkey",
-  description: "Aftercare for veneers and implants once you are home from Turkey: what to expect week by week and when to seek help in the UK.",
+  title: { absolute: "Aftercare After Dental Work in Turkey: Week-by-Week Guide" },
+  description: "Back from Turkey with veneers or implants? Week-by-week aftercare: what is normal, warning signs to watch for and when to contact your clinic or a UK dentist.",
 };
 
 export default function AftercarePage() {
@@ -142,7 +142,7 @@ export default function AftercarePage() {
               <span className="font-semibold text-gray-900 text-sm">Veneers Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Treatment guide & pricing</span>
             </Link>
-            <Link href="/treatments/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+            <Link href="/guides/dental-implants-turkey" className="flex flex-col bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors">
               <span className="font-semibold text-gray-900 text-sm">Dental Implants Turkey</span>
               <span className="text-xs text-gray-500 mt-0.5">Full treatment guide</span>
             </Link>

@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Page Not Found",
   description: "The page you requested could not be found.",
   robots: { index: false, follow: true },
+  // The root layout sets canonical "/"; a 404 must not inherit it.
+  alternates: { canonical: null },
 };
 
 const popularLinks = [

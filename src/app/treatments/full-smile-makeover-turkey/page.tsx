@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
+import ProviderNotice from "@/components/ProviderNotice";
 
 export const revalidate = 86400;
 
@@ -16,8 +17,8 @@ const faqs = [
   { question: "What's included in a smile makeover?", answer: "A smile makeover is entirely bespoke. Most packages include porcelain veneers (typically 16–20 teeth), teeth whitening, gum contouring, and any crown work needed to complete the look. Your dentist designs the plan after a digital smile design consultation and photo assessment." },
   { question: "How long does a smile makeover take in Turkey?", answer: "A typical full smile makeover takes 6–8 days: Day 1 is your consultation and digital smile preview, Days 2–3 for tooth preparation and temporaries, Days 4–5 for the lab to craft your veneers, and Days 6–7 for fitting and final adjustments before you fly home with your new smile." },
   { question: "Can I see my new smile before treatment starts?", answer: "Yes. Digital Smile Design (DSD) software creates a high-resolution 3D preview of your proposed smile before any preparation begins. You can request adjustments until you are 100% happy." },
-  { question: "How long do smile makeover results last?", answer: "E-max porcelain veneers — the most common component — typically last 10–15 years with proper care. All partner clinics include a 10-year structural guarantee. Teeth whitening results typically last 2–3 years before a top-up is needed." },
-  { question: "Can I pay monthly for a smile makeover?", answer: "Yes. Finance is available over 12, 24, or 36 months. A £3,500 smile makeover is available from approximately £97/month over 36 months. Pre-qualify with no impact on your credit score." },
+  { question: "How long do smile makeover results last?", answer: "E-max porcelain veneers — the most common component — typically last 10–15 years with proper care. Our partner clinic provides a written structural guarantee (10 years on veneer work, with the terms set out in your treatment plan). Teeth whitening results typically last 2–3 years before a top-up is needed." },
+  { question: "Can I pay monthly for a smile makeover?", answer: "Some patients do, using credit arranged in the UK. Borrowing is optional, approval is the lender\'s decision and is never guaranteed, and the monthly payment depends on the offer you receive, so we do not publish monthly figures." },
 ];
 
 const SITE_URL = "https://www.teethdoneinturkey.co.uk";
@@ -64,13 +65,14 @@ export default function SmileMakeoverPage() {
           <p className="mb-6 text-sm text-blue-300/70">✓ Prices last verified: June 2026</p>
           <div className="flex flex-wrap gap-4">
             <Link href="/book-consultation" className="bg-white text-[#1e40af] px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">Book Free Consultation</Link>
-            <Link href="/prices/hollywood-smile-turkey-package" className="border-2 border-white text-white px-6 py-3 rounded-xl font-bold hover:bg-white/10 transition-colors">See Package Prices</Link>
+            <Link href="/blog/hollywood-smile-turkey-cost#package-breakdown" className="border-2 border-white text-white px-6 py-3 rounded-xl font-bold hover:bg-white/10 transition-colors">See Package Prices</Link>
           </div>
         </div>
       </div>
 
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <ProviderNotice />
           {/* Price comparison */}
           <div className="bg-blue-50 rounded-2xl p-6 border border-blue-200">
             <h2 className="text-xl font-bold text-gray-900 mb-4">Smile Makeover Cost: UK vs Turkey</h2>
@@ -135,21 +137,9 @@ export default function SmileMakeoverPage() {
 
           {/* Finance */}
           <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-            <h2 className="text-2xl font-bold text-gray-900 mb-3">Spread the Cost – Monthly Finance</h2>
-            <p className="text-gray-600 mb-4">Finance your smile makeover over 12, 24, or 36 months with no upfront fees.</p>
-            <div className="grid grid-cols-3 gap-3 mb-4">
-              {[
-                { label: "12 months", price: "£292/mo" },
-                { label: "24 months", price: "£146/mo" },
-                { label: "36 months", price: "£97/mo" },
-              ].map(p => (
-                <div key={p.label} className="bg-white rounded-xl p-3 border border-gray-200 text-center">
-                  <p className="text-xs text-gray-500 mb-1">{p.label}</p>
-                  <p className="text-lg font-extrabold text-[#1e40af]">{p.price}</p>
-                </div>
-              ))}
-            </div>
-            <Link href="/monthly-payment" className="inline-block text-[#1e40af] font-semibold hover:underline text-sm">→ View all finance options</Link>
+            <h2 className="text-2xl font-bold text-gray-900 mb-3">Paying for Your Treatment</h2>
+            <p className="text-gray-600 mb-4">Some patients spread the cost with credit arranged in the UK. Borrowing is optional, approval is the lender&apos;s decision and is never guaranteed, and the monthly payment depends on the offer you receive, so we do not publish monthly figures.</p>
+            <Link href="/monthly-payment" className="inline-block text-[#1e40af] font-semibold hover:underline text-sm">→ Paying monthly: what to know</Link>
           </div>
 
           {/* Internal links */}
@@ -159,7 +149,7 @@ export default function SmileMakeoverPage() {
               {[
                 { title: "📘 Teeth in Turkey Guide", href: "/guides/teeth-in-turkey", desc: "The complete patient guide to treatments, safety and cost." },
                 { title: "Veneers Turkey", href: "/treatments/veneers-turkey", desc: "E-max porcelain veneers from £190 per tooth." },
-                { title: "Hollywood Smile Packages", href: "/prices/hollywood-smile-turkey-package", desc: "20 or 24 crown packages with hotel and transfers included." },
+                { title: "Hollywood Smile Packages", href: "/blog/hollywood-smile-turkey-cost", desc: "20 or 24 crown packages with hotel and transfers included." },
                 { title: "Veneers Cost Guide", href: "/prices/veneers-turkey-cost", desc: "Full UK vs Turkey price comparison for all veneer types." },
               ].map(item => (
                 <Link key={item.href} href={item.href} className="bg-blue-50 rounded-xl p-4 border border-blue-200 hover:border-blue-400 hover:bg-blue-100 transition-colors block">

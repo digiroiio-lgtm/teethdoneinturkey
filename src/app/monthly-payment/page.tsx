@@ -1,68 +1,95 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import MonthlyPaymentTable from "@/components/MonthlyPaymentTable";
 import CTASection from "@/components/CTASection";
 import TrackedLink from "@/components/TrackedLink";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import ExpertQuote from "@/components/ExpertQuote";
+import FinanceDisclosure from "@/components/FinanceDisclosure";
+import QuickLeadForm from "@/components/QuickLeadForm";
+
+const SITE_URL = "https://www.teethdoneinturkey.co.uk";
+// Bump only when the page content is genuinely reviewed or changed.
+const LAST_UPDATED = "2026-10-30";
+const LAST_UPDATED_LABEL = "30 October 2026";
 
 export const revalidate = 86400;
 
-// Differentiated 2026-09-11. This URL earned 0 Search Console impressions over
-// 2026-09-04..09-10 while /finance-options-uk earned 92 — the two carried
-// near-identical titles ("Turkey Teeth Finance: Pay Monthly from £82" vs
-// "Dental Finance UK: Pay Monthly for Turkey Treatment") for one intent, and
-// Google suppressed this one.
+// Differentiated 2026-09-11, softened 2026-10-30. This URL stays separate from
+// /finance-options-uk because it is the most-cited landing page in AI search
+// (GA4, Aug-Sep 2026): /finance-options-uk answers the generic UK
+// dental-finance question, and this page is the Turkey vs UK price comparison
+// plus what decides a monthly payment.
 //
-// It is not a page to merge away, though: GA4 (2026-08-29..09-10) shows it is
-// the single most-cited landing page in AI search — 6 of the site's 12
-// chatgpt.com / ai-assistant sessions land here, more than any other URL and
-// more than Google organic sent to the whole site. So the two pages are being
-// split by job instead: /finance-options-uk answers the generic UK
-// dental-finance question (loans, plans, bad credit), and this page is the
-// per-treatment monthly-cost figures, which is what AI assistants are citing it
-// for. /blog/can-you-pay-monthly-for-teeth-in-turkey (position 10.5) keeps the
-// "can you pay monthly" question intent.
+// This site is an Introducer Appointed Representative of a credit broker, so it
+// does not quote APRs, monthly instalments, approval odds or decision speed.
+// Those are lender and broker terms, and finance promotions need the
+// principal's sign-off. Do not add rates, monthly figures or approval claims
+// here without the principal's written approval.
 export const metadata: Metadata = {
   alternates: { canonical: "/monthly-payment" },
-  title: { absolute: "Turkey Teeth Monthly Payments: Cost Per Treatment" },
-  description: "What Turkey teeth cost per month: veneers from £6, implants from £14, All-on-4 from £125, a 20-crown makeover from £78. 0% APR representative.",
+  title: { absolute: "Paying Monthly for Turkey Teeth: What to Know" },
+  description: "Turkey and UK treatment prices side by side, and what decides a monthly payment if you borrow. Terms come from the lender and approval is not guaranteed.",
 };
 
 const ukVsTurkeyComparison = [
-  { treatment: "Porcelain Veneers (per tooth)", uk: "£800–£1,000", turkey: "£190–£250", monthly: "From £6/mo" },
-  { treatment: "Full Smile Makeover (20 veneers)", uk: "£16,000–£20,000", turkey: "£3,800–£5,000", monthly: "From £106/mo" },
-  { treatment: "Single Dental Implant", uk: "£2,000–£3,000", turkey: "£420–£600", monthly: "From £14/mo" },
-  { treatment: "All-on-4 (per arch)", uk: "£12,000–£18,000", turkey: "£4,500–£5,500", monthly: "From £125/mo" },
-  { treatment: "All-on-6 (per arch)", uk: "£15,000–£22,000", turkey: "From £5,600", monthly: "From £156/mo" },
-  { treatment: "Hollywood Smile (20 zirconia crowns, inc. hotel)", uk: "£18,000–£22,000", turkey: "£2,800", monthly: "From £78/mo" },
+  { treatment: "Porcelain Veneers (per tooth)", uk: "£800–£1,000", turkey: "£190–£250" },
+  { treatment: "Full Smile Makeover (20 veneers)", uk: "£16,000–£20,000", turkey: "£3,800–£5,000" },
+  { treatment: "Single Dental Implant", uk: "£2,000–£3,000", turkey: "£250–£600" },
+  { treatment: "All-on-4 (per arch)", uk: "£12,000–£18,000", turkey: "£4,500–£5,500" },
+  { treatment: "All-on-6 (per arch)", uk: "£15,000–£22,000", turkey: "From £5,600" },
+  { treatment: "Hollywood Smile (20 zirconia crowns, inc. hotel)", uk: "£18,000–£22,000", turkey: "£2,800" },
 ];
 
 const financeFaqs = [
-  { q: "Can I get Turkey teeth on finance from the UK?", a: "Yes. UK patients can spread the cost of treatment in Turkey over 12, 24 or 36 months, with 0% APR representative available on qualifying plans. You pay in pounds from the UK, and a soft-search pre-qualification lets you check eligibility without affecting your credit score." },
-  { q: "Is the finance 0% interest?", a: "We offer 0% interest plans for qualifying applicants on 12- and 24-month terms. Some plans may carry interest depending on your credit profile and term length. Full APR details are provided before you commit — no surprises." },
-  { q: "Does applying affect my credit score?", a: "Pre-qualification uses a soft credit check with no impact on your credit score. Only a full application (which you choose to proceed with after seeing your options) will show on your credit file." },
-  { q: "Can I apply if I have bad credit?", a: "You can still pre-qualify. We can't guarantee approval for any applicant, since that depends on your individual circumstances and the finance provider's own criteria at the time you apply. The pre-qualification check is a soft search, so checking your eligibility won't affect your credit score." },
-  { q: "How quickly can I get finance?", a: "Pre-qualification decisions are instant. Full approval typically takes 24–48 hours. Treatment can usually be booked within 2–4 weeks of approval." },
-  { q: "What if I need to cancel after finance is approved?", a: "Finance can be cancelled during the statutory 14-day cooling-off period at no cost. If you cancel after this period, the finance agreement terms will apply — full details provided at the time of application." },
+  { q: "Can I get Turkey teeth on finance from the UK?", a: "Some patients do. Credit is arranged in the UK, in pounds, through a lender, and the clinic in Turkey is paid for your treatment. Whether you are offered credit, and on what terms, is the lender's decision and depends on your circumstances. This site introduces you to a credit broker if you ask; it does not lend." },
+  { q: "How much would my monthly payment be?", a: "It depends on the amount borrowed, the term, the interest rate and any fees in the offer you receive, so we do not publish monthly figures. Your written offer shows the monthly payment, the APR and the total repayable. Compare the total repayable, not just the monthly amount." },
+  { q: "Does applying affect my credit file?", a: "It depends on the check that is run. Some eligibility checks are soft searches and some applications are recorded on your credit file. Ask the broker which applies before you proceed." },
+  { q: "Can I apply if I have a poor credit history?", a: "You can ask, but no one can promise approval. The lender decides based on your circumstances and its own criteria when you apply. A deposit or a smaller treatment total means less is being borrowed." },
+  { q: "What if I need to cancel after agreeing to finance?", a: "Your credit agreement sets out your right to withdraw and what it would cost you, for example any interest that has accrued. Read the cancellation terms before you sign and ask the lender if anything is unclear." },
+  { q: "Do I have to use the broker you introduce?", a: "No. You can arrange finance independently, through your bank or another broker. Comparing offers before you commit is sensible." },
 ];
+
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/monthly-payment#webpage`,
+      url: `${SITE_URL}/monthly-payment`,
+      name: "Paying Monthly for Turkey Teeth: What to Know",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      inLanguage: "en-GB",
+      dateModified: LAST_UPDATED,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/monthly-payment#faq`,
+      mainEntity: financeFaqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a },
+      })),
+    },
+  ],
+};
 
 export default function MonthlyPaymentPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       {/* ── Hero ── */}
       <div className="hero-gradient text-white py-16 px-4 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl font-extrabold mb-3">Turkey Teeth Monthly Payments: What Each Treatment Costs Per Month</h1>
-          <p className="text-xl text-blue-200 mb-2">Veneers from £6, implants from £14, All-on-4 from £125, a 20-crown makeover from £78 a month</p>
-          <p className="text-blue-300 text-sm mb-8">0% interest available · No obligation · Free treatment plan included</p>
+          <h1 className="text-4xl sm:text-5xl font-extrabold mb-3">Paying Monthly for Turkey Teeth: What to Know Before You Borrow</h1>
+          <p className="text-xl text-blue-200 mb-2">Turkey and UK treatment prices side by side, and what decides a monthly payment</p>
+          <p className="text-blue-300 text-sm mb-8">Free treatment plan · No obligation to book or borrow</p>
 
           {/* Trust signals */}
           <div className="flex flex-wrap justify-center gap-4 mb-8 text-sm">
             {[
-              { icon: "⭐", text: "Rated 4.9/5 by UK patients" },
-              { icon: "🦷", text: "2,500+ patients treated" },
+              { icon: "⭐", text: "5.0 on Google (1,197 reviews, Akdeniz Dental)" },
+              { icon: "★", text: "4.8 on Trustpilot (97 reviews)" },
               { icon: "🇬🇧", text: "UK patient support team" },
-              { icon: "🔒", text: "No commitment until you travel" },
             ].map(item => (
               <div key={item.text} className="flex items-center gap-1.5 bg-white/10 rounded-full px-4 py-1.5">
                 <span>{item.icon}</span>
@@ -76,8 +103,8 @@ export default function MonthlyPaymentPage() {
             <TrackedLink href="/book-consultation" ctaLabel="Get Free Treatment Plan" className="bg-white text-[#1e40af] px-5 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors text-sm">
               ✅ Get Free Treatment Plan
             </TrackedLink>
-            <TrackedLink href="/book-consultation" ctaLabel="Check Finance Eligibility" className="bg-green-500 text-white px-5 py-3 rounded-xl font-bold hover:bg-green-600 transition-colors text-sm">
-              📋 Check Finance Eligibility
+            <TrackedLink href="/book-consultation" ctaLabel="Ask About Payment Options" className="bg-green-500 text-white px-5 py-3 rounded-xl font-bold hover:bg-green-600 transition-colors text-sm">
+              📋 Ask About Payment Options
             </TrackedLink>
             <TrackedLink href="/book-consultation" ctaLabel="Upload Dental X-Ray" className="border-2 border-white text-white px-5 py-3 rounded-xl font-bold hover:bg-white/10 transition-colors text-sm">
               📤 Upload Dental X-Ray
@@ -87,19 +114,31 @@ export default function MonthlyPaymentPage() {
             </a>
           </div>
 
-          <p className="text-blue-300 text-xs mt-4">⚡ Limited finance approvals available each month — apply early to secure your slot</p>
+          <p className="text-blue-300 text-xs mt-4">Ratings are for Akdeniz Dental Clinic, Antalya, checked October 2026. Google does not verify reviews and Trustpilot does not fact-check them.</p>
         </div>
       </div>
 
-      {/* ── Payment Table ── */}
-      <MonthlyPaymentTable />
+      <p className="text-center text-sm text-gray-500 py-3 bg-white">
+        Last updated: <time dateTime={LAST_UPDATED}>{LAST_UPDATED_LABEL}</time>
+      </p>
+
+      {/* ── Quick lead form: ask for a plan without leaving the page ── */}
+      <section className="py-10 bg-gray-50">
+        <div className="max-w-xl mx-auto px-4 sm:px-6">
+          <QuickLeadForm
+            successPath="/monthly-payment"
+            heading="Ask about paying monthly"
+            subheading="Leave your name and number and a UK patient coordinator will call or WhatsApp you with a written treatment plan and price first."
+          />
+        </div>
+      </section>
 
       {/* ── UK vs Turkey Comparison ── */}
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">UK vs Turkey Dental Cost Comparison</h2>
-          <p className="text-gray-600 mb-6">
-            See exactly how much you save on each treatment — and what it costs when spread over 36 months with UK-based monthly finance.
+          <p className="text-gray-800 font-medium mb-6">
+            Turkey prices in this table sit well below UK private prices, which means a smaller amount to pay or to borrow. All figures are indicative until you hold a written quote from your clinic.
           </p>
           <div className="overflow-x-auto rounded-2xl shadow-md">
             <table className="w-full bg-white text-sm">
@@ -108,7 +147,6 @@ export default function MonthlyPaymentPage() {
                   <th className="px-4 py-3 text-left">Treatment</th>
                   <th className="px-4 py-3 text-right">UK Price</th>
                   <th className="px-4 py-3 text-right">Turkey Price</th>
-                  <th className="px-4 py-3 text-right">Monthly (36mo)</th>
                 </tr>
               </thead>
               <tbody>
@@ -117,20 +155,18 @@ export default function MonthlyPaymentPage() {
                     <td className="px-4 py-3 font-medium text-gray-800">{row.treatment}</td>
                     <td className="px-4 py-3 text-right text-red-500 line-through">{row.uk}</td>
                     <td className="px-4 py-3 text-right text-[#1e40af] font-bold">{row.turkey}</td>
-                    <td className="px-4 py-3 text-right">
-                      <span className="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs font-bold">{row.monthly}</span>
-                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-gray-500 mt-3">Monthly figures based on 36-month term. Representative example: £3,800 over 36 months = £106/month. Subject to credit approval.</p>
+          <p className="text-xs text-gray-500 mt-3">Prices are treatment prices, not finance quotes. If you borrow, the lender sets the terms and the monthly payment.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/prices/veneers-turkey-cost" className="text-[#1e40af] text-sm font-semibold hover:underline">→ Full veneers cost guide</Link>
-            <Link href="/prices/dental-implants-turkey-cost" className="text-[#1e40af] text-sm font-semibold hover:underline">→ Full implants cost guide</Link>
+            <Link href="/blog/implants-cost-uk-vs-turkey" className="text-[#1e40af] text-sm font-semibold hover:underline">→ Full implants cost guide</Link>
             <Link href="/prices/turkey-teeth-cost" className="text-[#1e40af] text-sm font-semibold hover:underline">→ All turkey teeth prices</Link>
           </div>
+          <FinanceDisclosure className="mt-8" />
         </div>
       </section>
 
@@ -140,60 +176,75 @@ export default function MonthlyPaymentPage() {
 
           <div>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">What &ldquo;Turkey Teeth on Finance&rdquo; Actually Means</h2>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              &ldquo;Turkey teeth finance&rdquo;, &ldquo;turkey teeth on finance&rdquo; and &ldquo;Turkey dental payment plan&rdquo; all describe the same thing: borrowing arranged in the UK, in pounds, so you do not have to pay the full treatment cost upfront. You are assessed and repay in the UK; the clinic is paid for your treatment in Turkey. It is not a loan taken out in Turkey, and it is not paid in lira.
+            <p className="text-gray-800 font-medium leading-relaxed mb-4">
+              Turkey teeth finance means borrowing arranged in the UK, in pounds, so you do not have to pay the full treatment cost upfront. Where credit is offered, you are assessed and repay in the UK while the clinic is paid for your treatment in Turkey. It is not a loan taken out in Turkey, and nothing is paid in lira.
             </p>
             <p className="text-gray-600 leading-relaxed mb-4">
-              Two things decide what you actually pay: the treatment total and the term you choose. At 0% APR representative, a longer term simply divides the same total across more months rather than adding interest. For the difference between a payment plan, dental finance, a personal loan and NHS charges, see{" "}
-              <Link href="/finance-options-uk" className="text-[#1e40af] font-semibold hover:underline">how dental finance works in the UK, including dental loans and bad credit</Link>, and if you are weighing up affordability more broadly, read{" "}
+              The same idea appears under several names: &ldquo;Turkey teeth on finance&rdquo;, &ldquo;Turkey dental payment plan&rdquo; and &ldquo;pay monthly for teeth in Turkey&rdquo; all describe UK-arranged borrowing that spreads the cost of one treatment abroad.
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Borrowing is optional. For the difference between a payment plan, dental finance, a personal loan and NHS charges, see{" "}
+              <Link href="/finance-options-uk" className="text-[#1e40af] font-semibold hover:underline">how dental finance works in the UK</Link>, and if you are weighing up affordability more broadly, read{" "}
               <Link href="/guides/cant-afford-dental-treatment-uk" className="text-[#1e40af] font-semibold hover:underline">what to do if you cannot afford dental treatment in the UK</Link>.
-              {" "}Want to see this plan set against a personal loan, a 0% credit card or simply saving up? Our guide to{" "}
-              <Link href="/blog/dental-tourism-finance-explained" className="text-[#1e40af] font-semibold hover:underline">funding dental treatment abroad</Link>{" "}
-              lays out every option side by side.
             </p>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Cost of Dental Treatment in Turkey with Monthly Payments</h2>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              Turkish dental treatment is already <strong>65–82% cheaper</strong> than equivalent UK private dental prices. When you add monthly payment finance, that saving becomes even more accessible: a full smile makeover that would cost £16,000–£20,000 in the UK costs £3,800 in Turkey — and can be spread over 36 months for just £106/month.
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">What Decides a Monthly Payment</h2>
+            <p className="text-gray-800 font-medium leading-relaxed mb-4">
+              A monthly payment depends on the amount you borrow, the length of the agreement, the interest rate and any fees. A longer term usually lowers the monthly amount but can raise the total you repay, so look at the total repayable as well as the monthly figure. See the{" "}
+              <Link href="/finance-options-uk#interest-term-illustration" className="text-[#1e40af] font-semibold hover:underline">hypothetical repayment illustration</Link>{" "}
+              for how rate and term change the total.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              Compare that to UK monthly finance for the same treatment: £16,000 over 36 months would require payments of approximately £470/month. The Turkey option is <strong>nearly 5× cheaper per month</strong> — for clinically identical results using the same materials.
-            </p>
-            <Link href="/teeth-done-in-turkey-guide" className="text-[#1e40af] text-sm font-semibold hover:underline">→ Read our complete Turkey dental guide</Link>
-          </div>
-
-          <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Veneers Turkey Monthly Payment Plans</h2>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              Porcelain veneers in Turkey cost <strong>£190–£250 per tooth</strong> using Ivoclar E-max — the same brand used in the UK&apos;s leading cosmetic dental practices. A full set of 20 veneers (£3,800–£5,000) can be financed from:
-            </p>
-            <div className="grid grid-cols-3 gap-4 mb-4">
+            <ul className="space-y-2 text-gray-600 text-sm mb-4">
               {[
-                { term: "12 months", amount: "£267/mo", label: "Fastest payoff" },
-                { term: "24 months", amount: "£140/mo", label: "Balanced" },
-                { term: "36 months", amount: "£95/mo", label: "Lowest monthly" },
-              ].map(item => (
-                <div key={item.term} className="bg-white rounded-xl p-4 border border-gray-200 text-center shadow-sm">
-                  <p className="text-xs text-gray-500 mb-1">{item.term}</p>
-                  <p className="text-xl font-extrabold text-[#1e40af]">{item.amount}</p>
-                  <p className="text-xs text-gray-400">{item.label}</p>
-                </div>
+                "Amount borrowed: your treatment total minus any deposit you pay",
+                "Term: the number of months you agree to repay over",
+                "Interest and fees: set by the lender and shown as an APR in the written offer",
+                "Your circumstances: the lender decides whether to offer credit and on what terms",
+              ].map((item, i) => (
+                <li key={i} className="flex gap-2 items-start"><span className="text-green-500 mt-0.5">✓</span><span>{item}</span></li>
               ))}
-            </div>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              All veneer finance includes a free Digital Smile Design consultation, temporary veneers during fabrication, and a 5–10 year written guarantee from our partner clinics.
+            </ul>
+            <p className="text-gray-600 leading-relaxed">
+              We do not publish monthly figures because they depend on the offer you receive. Treat the treatment prices on this site as a way to compare options, not as a finance quote.
             </p>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Cost of Dental Treatment in Turkey</h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Turkish dental treatment is often <strong>70–90% cheaper</strong> than equivalent UK private prices, which is why some patients find it easier to pay in full or to borrow a smaller amount. A full smile makeover that would cost £16,000–£20,000 in the UK is priced from £3,800 in Turkey. Prices and what is included vary by clinic and treatment plan.
+            </p>
+            <Link href="/guides/teeth-in-turkey" className="text-[#1e40af] text-sm font-semibold hover:underline">→ Read our complete Turkey dental guide</Link>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Veneers in Turkey: What You Would Be Paying For</h2>
+            <p className="text-gray-800 font-medium leading-relaxed mb-4">
+              Porcelain veneers in Turkey cost <strong>£190–£250 per tooth</strong>, so a full set of 20 costs £3,800–£5,000. If you borrow, the amount, term and rate in your offer decide the monthly payment.
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              The clinics we coordinate use Ivoclar E-max, a lithium-disilicate ceramic also used in UK cosmetic practices. Your treatment plan should list the number of teeth, the materials and what the price includes, so you can borrow only what you need.
+            </p>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              Your treatment plan from our partner clinics includes a free Digital Smile Design consultation, temporary veneers during fabrication and a written guarantee. Ask for the length and terms of the guarantee before you decide.
+            </p>
+            <ExpertQuote
+              quote="A successful smile makeover is not simply about creating whiter or straighter teeth. It requires a personalised treatment plan that balances natural aesthetics, bite function, and long-term oral health. Every restoration should complement the patient's facial features while preserving healthy tooth structure whenever possible."
+              name="Dr. Mustafa Akça"
+              href="/medical-reviewers/mustafa-akca"
+              role="Dentist, Aesthetic Dentistry & Treatment Planning | Akdeniz Dental, Antalya"
+            />
             <div className="mt-3">
               <Link href="/prices/veneers-turkey-cost" className="text-[#1e40af] text-sm font-semibold hover:underline">→ See full veneers cost breakdown</Link>
             </div>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Dental Implants Turkey Finance Options</h2>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              A single dental implant in Turkey costs <strong>£420–£600 all-inclusive</strong> — including consultation, CBCT scan, implant placement, and final zirconia crown. Spread over 36 months, that&apos;s from just £14/month. For larger implant treatments:
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Dental Implants in Turkey: Prices by Treatment</h2>
+            <p className="text-gray-800 font-medium leading-relaxed mb-4">
+              A single dental implant in Turkey costs <strong>£250–£600</strong> depending on the implant brand, including consultation, CBCT scan, implant placement and the final zirconia crown. Larger treatments scale up from there:
             </p>
             <div className="overflow-x-auto rounded-xl">
               <table className="w-full text-sm bg-white border border-gray-200 rounded-xl overflow-hidden">
@@ -201,50 +252,52 @@ export default function MonthlyPaymentPage() {
                   <tr className="bg-gray-100 text-gray-700">
                     <th className="px-4 py-3 text-left">Implant Treatment</th>
                     <th className="px-4 py-3 text-right">Turkey Price</th>
-                    <th className="px-4 py-3 text-right">36-Month Finance</th>
                   </tr>
                 </thead>
                 <tbody>
                   {[
-                    { t: "Single Implant", p: "£500", m: "From £14/mo" },
-                    { t: "4 Implants", p: "£2,000", m: "From £56/mo" },
-                    { t: "All-on-4 (single arch)", p: "£4,500", m: "From £125/mo" },
-                    { t: "All-on-4 (both arches)", p: "£9,000", m: "From £250/mo" },
-                    { t: "All-on-6 (both arches)", p: "£11,000", m: "From £306/mo" },
+                    { t: "Single Implant (premium brand)", p: "£600" },
+                    { t: "4 Implants", p: "£2,000" },
+                    { t: "All-on-4 (single arch)", p: "£4,500" },
+                    { t: "All-on-4 (both arches)", p: "£9,000" },
+                    { t: "All-on-6 (both arches)", p: "£11,000" },
                   ].map((r, i) => (
                     <tr key={r.t} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
                       <td className="px-4 py-3 font-medium text-gray-800">{r.t}</td>
                       <td className="px-4 py-3 text-right text-[#1e40af] font-bold">{r.p}</td>
-                      <td className="px-4 py-3 text-right">
-                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{r.m}</span>
-                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            <ExpertQuote
+              quote="Replacing missing posterior teeth is essential not only for restoring a complete smile but also for maintaining effective chewing function and a stable bite. Dental implants can provide a long-term solution when supported by adequate bone structure, careful surgical planning, and an individual assessment of each patient's oral health."
+              name="Dr. Mehmet Onur Merey"
+              href="https://akdenizdental.com/mehmet-onur-merey"
+              role="Oral & Maxillofacial Surgeon, Clinic Owner | Akdeniz Dental Clinic, Antalya"
+            />
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-              <Link href="/prices/dental-implants-turkey-cost" className="text-[#1e40af] text-sm font-semibold hover:underline">→ See full implants cost breakdown</Link>
-              <Link href="/blog/finance-dental-implants-turkey-uk-patients" className="text-[#1e40af] text-sm font-semibold hover:underline">→ Dedicated implants finance guide</Link>
+              <Link href="/blog/implants-cost-uk-vs-turkey" className="text-[#1e40af] text-sm font-semibold hover:underline">→ See full implants cost breakdown</Link>
+              <Link href="/finance-options-uk#what-to-check" className="text-[#1e40af] text-sm font-semibold hover:underline">→ What to check before agreeing to finance</Link>
             </div>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Why Finance Dental Treatment Abroad?</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Things to Weigh Up Before Borrowing</h2>
             <p className="text-gray-600 leading-relaxed mb-4">
-              Financing dental treatment in Turkey combines two powerful advantages: the cost saving of treatment abroad (65–82% less than UK prices) with the payment flexibility of UK-based monthly finance. You access world-class care at a fraction of UK cost — while paying in manageable monthly instalments from home.
+              Lower treatment prices can make paying in full or borrowing a smaller amount more realistic. Borrowing still has costs and risks, so it is worth thinking through before you commit.
             </p>
             <ul className="space-y-3">
               {[
-                { icon: "💷", title: "Pay in pounds, from the UK", desc: "Finance is arranged through UK providers and repaid in GBP monthly. No currency risk, no foreign transfers." },
-                { icon: "🦷", title: "Same clinical standards, fraction of the cost", desc: "Turkey&apos;s top clinics use Straumann implants, Ivoclar E-max veneers, and 3Shape digital scanning — identical to UK premium practices." },
-                { icon: "📋", title: "Free treatment plan before you commit", desc: "We send a full written treatment plan, X-ray review, and cost breakdown before you apply for finance or book flights." },
-                { icon: "✈️", title: "Treatment booked, then fly", desc: "Finance is in place before you travel. You fly to Turkey knowing exactly what you&apos;re getting and what you&apos;re paying." },
+                { icon: "💷", title: "Credit is arranged in the UK, in pounds", desc: "If you borrow, the agreement is with a UK lender and repaid in GBP, so there is no foreign currency loan." },
+                { icon: "📋", title: "Get the written treatment plan first", desc: "We send a written treatment plan, X-ray review and cost breakdown so you know the amount before you apply for anything." },
+                { icon: "⚖️", title: "Borrowing is optional", desc: "You can pay in full, use savings, or arrange credit yourself. You are not required to use the broker we introduce." },
+                { icon: "⏱️", title: "Don't borrow for more than you need", desc: "A deposit or a smaller treatment reduces the amount borrowed and the total you repay." },
               ].map(item => (
                 <li key={item.title} className="flex gap-3 list-none bg-white rounded-xl p-4 border border-gray-200">
                   <span className="text-2xl">{item.icon}</span>
                   <div>
-                    <h3 className="font-semibold text-gray-900">{item.title}</h3>
+                    <p className="font-semibold text-gray-900">{item.title}</p>
                     <p className="text-sm text-gray-600">{item.desc}</p>
                   </div>
                 </li>
@@ -253,15 +306,14 @@ export default function MonthlyPaymentPage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Why UK Patients Choose Dental Finance for Turkey Treatments</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">About the Partner Clinic</h2>
             <p className="text-gray-600 leading-relaxed mb-4">
-              Over 2,500 UK patients have used our finance options to access dental treatment in Turkey. The most common feedback is that the monthly payment makes the decision straightforward: instead of saving for years or going without, patients can book treatment this month and start paying as little as £82/month.
+              The ratings below describe the partner clinic, Akdeniz Dental Clinic in Antalya, as shown on Google and Trustpilot in October 2026. Ratings are not a guarantee of your own result.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { stat: "2,500+", label: "UK patients treated" },
-                { stat: "4.9★", label: "Average patient rating" },
-                { stat: "£0", label: "Upfront commitment to explore" },
+                { stat: "5.0★", label: "Google rating, 1,197 reviews (Akdeniz Dental, Oct 2026)" },
+                { stat: "4.8★", label: "Trustpilot rating, 97 reviews (Oct 2026)" },
               ].map(item => (
                 <div key={item.label} className="bg-white rounded-xl p-5 border border-gray-200 text-center">
                   <p className="text-3xl font-extrabold text-[#1e40af] mb-1">{item.stat}</p>
@@ -272,18 +324,18 @@ export default function MonthlyPaymentPage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">How Does Dental Finance Work?</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">How an Introduction to Finance Works</h2>
             <p className="text-gray-600 leading-relaxed mb-4">
-              We work with UK-based finance providers to let you spread the cost of your Turkish dental treatment over 12, 24, or 36 months. Your treatment is booked and paid for in Turkey, while you repay the finance in manageable monthly instalments from the UK.
+              We are an Introducer Appointed Representative of a credit broker, Ideal4Finance. We do not lend or give credit advice. If you ask, we introduce you to the broker, which arranges applications with lenders on its panel. The lender decides whether to offer credit and on what terms.
             </p>
             <ol className="space-y-4">
               {[
-                "Apply online in under 60 seconds — no impact on your credit score for pre-qualification",
-                "Get an instant decision — know your options before you commit",
-                "Receive your free treatment plan and cost estimate within 24 hours",
-                "Book your treatment with confidence knowing your finance is in place",
-                "Fly to Turkey and receive your treatment as planned",
-                "Make easy monthly repayments from home",
+                "Receive your free treatment plan and cost estimate",
+                "Decide whether you want to borrow, pay in full or arrange credit yourself",
+                "If you want to explore finance, ask for an introduction to the broker",
+                "The broker and lender assess your application; approval is not guaranteed",
+                "Read the written offer and agree only if you understand it",
+                "Book your treatment and travel as planned",
               ].map((step, i) => (
                 <li key={i} className="flex gap-4 list-none">
                   <span className="bg-[#1e40af] text-white rounded-full w-8 h-8 flex-shrink-0 flex items-center justify-center font-bold text-sm">{i + 1}</span>
@@ -292,28 +344,33 @@ export default function MonthlyPaymentPage() {
               ))}
             </ol>
             <p className="text-sm text-gray-500 mt-4">
-              For the eligibility checklist in full and a treatment-by-treatment cost table covering veneers,
-              implants and full-arch work, see our{" "}
-              <Link href="/blog/dental-treatment-turkey-payment-plans" className="text-[#1e40af] font-semibold hover:underline">step-by-step payment plans guide</Link>.
+              For the eligibility checklist and a plain-English comparison of funding routes, see our{" "}
+              <Link href="/finance-options-uk#how-to-apply" className="text-[#1e40af] font-semibold hover:underline">dental finance guide</Link>.
             </p>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Finance Eligibility Explained</h2>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              Our finance options are available to UK residents aged 18+. Pre-qualification uses a <strong>soft credit search</strong> that does not affect your credit score. You can check your eligibility before making any commitment to treatment.
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">What Should I Check Before Accepting a Finance Offer?</h2>
+            <p className="text-gray-800 font-medium leading-relaxed mb-4">
+              Check the APR, the total amount repayable, any early-repayment charge and the cancellation terms before you sign. Compare the written offer with your treatment plan first.
             </p>
             <ul className="space-y-2 text-gray-600 text-sm">
               {[
-                "UK resident, aged 18 or over",
-                "No minimum income requirement for pre-qualification",
-                "Bad credit or a CCJ? You can still pre-qualify with a soft search. Approval is the lender's decision and is not guaranteed",
-                "Employed, self-employed, or benefits: most situations considered",
-                "0% interest available for qualifying applicants on 12- and 24-month terms",
+                "The amount borrowed matches the price in your written treatment plan, including any extras such as bone grafts or extra teeth",
+                "The monthly payment, term and total repayable are stated in pounds, alongside the APR",
+                "You know your right to withdraw from the agreement and what withdrawing would cost",
+                "You have kept copies of the agreement, the treatment plan and the clinic's written guarantee",
               ].map((item, i) => (
                 <li key={i} className="flex gap-2 items-start"><span className="text-green-500 mt-0.5">✓</span><span>{item}</span></li>
               ))}
             </ul>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Who Can Apply?</h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Each lender sets its own criteria. Lenders commonly look at whether you are 18 or over, live in the UK, have a UK bank account and have a regular income, and they assess your credit history. Approval is the lender&apos;s decision and is not guaranteed. The broker will tell you what applies to you.
+            </p>
           </div>
 
           {/* Trust layer */}
@@ -322,49 +379,55 @@ export default function MonthlyPaymentPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
               {[
                 { icon: "🇬🇧", title: "UK Patient Support", desc: "Dedicated UK coordinator before, during and after treatment" },
-                { icon: "🎓", title: "GDC-Registered Partners", desc: "Dentists registered with international equivalent bodies" },
-                { icon: "🏥", title: "ISO Certified Clinics", desc: "Accredited facilities meeting international standards" },
-                { icon: "👥", title: "10,000+ International Patients", desc: "Trusted by patients from 40+ countries" },
+                { icon: "🎓", title: "Qualified Dentists", desc: "Partner dentists qualify under Turkish regulation, not UK GDC registration. Ask for each dentist's credentials" },
+                { icon: "🏥", title: "Check Accreditation", desc: "Ask each clinic for current accreditation certificates, such as JCI or Ministry of Health approval, and verify them" },
+                { icon: "📋", title: "Written Treatment Plan", desc: "A written plan and cost estimate before you commit to anything" },
               ].map(item => (
                 <div key={item.title} className="bg-white rounded-xl p-4 border border-gray-200 text-center shadow-sm">
                   <div className="text-3xl mb-2">{item.icon}</div>
-                  <h3 className="font-bold text-gray-900 text-xs mb-1">{item.title}</h3>
+                  <p className="font-bold text-gray-900 text-xs mb-1">{item.title}</p>
                   <p className="text-xs text-gray-500">{item.desc}</p>
                 </div>
               ))}
             </div>
             <div className="bg-blue-50 rounded-xl p-5 border border-blue-200">
               <p className="text-sm text-gray-700">
-                <strong>Risk reversal guarantee:</strong> Get a complete written treatment plan, cost estimate, and Digital Smile Design preview — completely free, with no obligation to book. No credit search until you choose to apply. No commitment until you travel.
+                <strong>Start with a plan, not a commitment:</strong> get a complete written treatment plan, cost estimate and Digital Smile Design preview, free and with no obligation to book or borrow.
               </p>
             </div>
           </div>
 
           <MedicalReviewBadge />
 
-          <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Finance FAQs</h2>
-            <div className="space-y-4">
-              {financeFaqs.map(faq => (
-                <div key={faq.q} className="bg-white rounded-xl p-5 border border-gray-200">
-                  <h3 className="font-semibold text-gray-900 mb-2">{faq.q}</h3>
-                  <p className="text-gray-600 text-sm">{faq.a}</p>
-                </div>
-              ))}
+          {[
+            { title: "Finance FAQs: Cost and Credit", items: financeFaqs.slice(0, 3) },
+            { title: "Finance FAQs: Approval, Cancelling and Alternatives", items: financeFaqs.slice(3) },
+          ].map(group => (
+            <div key={group.title}>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">{group.title}</h2>
+              <div className="space-y-4">
+                {group.items.map(faq => (
+                  <div key={faq.q} className="bg-white rounded-xl p-5 border border-gray-200">
+                    <p className="font-semibold text-gray-900 mb-2">{faq.q}</p>
+                    <p className="text-gray-600 text-sm">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          ))}
 
+          <FinanceDisclosure />
 
           {/* Internal links */}
           <div className="pt-8 border-t border-gray-200">
-            <h3 className="text-lg font-bold text-gray-900 mb-4">Explore Further</h3>
+            <p className="text-lg font-bold text-gray-900 mb-4">Explore Further</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {[
                 { href: "/prices/veneers-turkey-cost", label: "Veneers Turkey Cost", sub: "E-max from £190/tooth" },
-                { href: "/prices/dental-implants-turkey-cost", label: "Implants Turkey Cost", sub: "From £420 all-in" },
+                { href: "/blog/implants-cost-uk-vs-turkey", label: "Implants Turkey Cost", sub: "From £250 all-in" },
                 { href: "/prices/turkey-teeth-cost", label: "All Turkey Teeth Prices", sub: "Complete price guide" },
                 { href: "/treatments/veneers-turkey", label: "Veneers Treatment Guide", sub: "What to expect" },
-                { href: "/treatments/dental-implants-turkey", label: "Implants Treatment Guide", sub: "Full implant process" },
+                { href: "/guides/dental-implants-turkey", label: "Implants Treatment Guide", sub: "Full implant process" },
                 { href: "/guides/teeth-in-turkey", label: "Complete UK Patient Guide", sub: "Treatments, costs, safety & travel" },
                 { href: "/finance-options-uk", label: "Dental Finance Options", sub: "Payment plan vs loan vs NHS" },
                 { href: "/guides/cant-afford-dental-treatment-uk", label: "Can't Afford Treatment?", sub: "NHS, finance and lower-cost options" },
@@ -383,7 +446,7 @@ export default function MonthlyPaymentPage() {
 
       <CTASection
         title="Start Your Free Treatment Plan Today"
-        subtitle="No obligation. No credit check to explore your options. Chat with a UK patient coordinator who will answer every question."
+        subtitle="No obligation to book or borrow. Chat with a UK patient coordinator who will answer your questions."
         buttonText="Get Free Treatment Plan"
         buttonHref="/book-consultation"
         whatsapp={true}
