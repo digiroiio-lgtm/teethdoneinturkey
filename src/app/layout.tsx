@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 import AiReferralTracking from "@/components/AiReferralTracking";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
+import RouteBreadcrumb from "@/components/RouteBreadcrumb";
 
 // GA4 (Google Analytics)
 const GA_MEASUREMENT_ID = "G-57QGPCQQKT";
@@ -181,7 +182,10 @@ export default function RootLayout({
         <AiReferralTracking />
         <AnalyticsEvents />
         <Header />
-        <main>{children}</main>
+        <main>
+          <RouteBreadcrumb />
+          {children}
+        </main>
         <Footer />
         <FloatingCTA />
       </body>
