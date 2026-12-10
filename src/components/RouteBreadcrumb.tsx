@@ -11,7 +11,6 @@ interface Crumb {
 }
 
 const HOME: Crumb = { name: "Home", path: "/" };
-const PRICES: Crumb = { name: "Prices", path: "/prices/turkey-teeth-cost" };
 const TRAVEL: Crumb = { name: "Travel to Turkey", path: "/travel-to-turkey" };
 
 // Pages that render no breadcrumb of their own. Pages with their own
@@ -25,11 +24,7 @@ const TRAILS: Record<string, Crumb[]> = {
   "/free-treatment-plan": [HOME, { name: "Free Treatment Plan" }],
   "/monthly-payment": [HOME, { name: "Monthly Payments" }],
   "/price-calculator": [HOME, { name: "Price Calculator" }],
-  "/prices/all-on-6-dental-implants-turkey-package": [HOME, PRICES, { name: "All-on-6 Implants Package" }],
-  "/prices/dental-implants-turkey-cost": [HOME, PRICES, { name: "Dental Implants Cost" }],
-  "/prices/hollywood-smile-turkey-package": [HOME, PRICES, { name: "Hollywood Smile Packages" }],
   "/reviews": [HOME, { name: "Patient Reviews" }],
-  "/teeth-done-in-turkey-guide": [HOME, { name: "Complete Guide" }],
   "/teeth-done-in-turkey-problems": [HOME, { name: "Problems and How to Avoid Them" }],
   "/travel-to-turkey": [HOME, { name: "Travel to Turkey" }],
   "/travel-to-turkey/dental-holiday-turkey": [HOME, TRAVEL, { name: "Dental Holiday Turkey" }],
